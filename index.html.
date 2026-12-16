@@ -1,0 +1,717 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>در سایهٔ سرو</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #f5f1e8;
+    color: #343b30;
+    font-family: Tahoma, sans-serif;
+    line-height: 2;
+}
+
+header {
+    background: #596747;
+    color: #fffdf5;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+header h1 {
+    font-family: Georgia, serif;
+    font-size: 43px;
+    font-weight: normal;
+    margin: 0;
+}
+
+header p {
+    color: #e4e4d5;
+    font-size: 14px;
+}
+
+nav {
+    background: #e7e1d3;
+    text-align: center;
+    padding: 13px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    display: inline-block;
+    color: #46533d;
+    text-decoration: none;
+    margin: 4px 10px;
+    font-size: 13px;
+}
+
+nav a:hover { color: #89956e; }
+
+main {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 0 22px;
+}
+
+section {
+    margin-bottom: 65px;
+    scroll-margin-top: 90px;
+}
+
+h2 {
+    color: #596747;
+    font-size: 25px;
+    font-weight: normal;
+    border-bottom: 1px solid #c9c8b8;
+    padding-bottom: 10px;
+}
+
+.intro {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.intro p { font-size: 16px; }
+
+.search-box {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid #c9c8b8;
+    background: #fffdf7;
+    border-radius: 4px;
+    font-family: Tahoma;
+    font-size: 14px;
+    margin: 15px 0 25px;
+}
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 22px;
+}
+
+.book-card {
+    background: #ebe6da;
+    padding: 13px;
+    border-radius: 4px;
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.book-card:hover { transform: translateY(-4px); }
+
+.book-cover {
+    width: 100%;
+    height: 225px;
+    object-fit: contain;
+    background: #e0dacb;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.cover-placeholder {
+    width: 100%;
+    height: 225px;
+    margin-bottom: 12px;
+    background: #596747;
+    color: #f5f1e8;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    border: 7px double #d7cfb9;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.cover-placeholder span {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    color: #d8d0b8;
+}
+
+.cover-placeholder small {
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.book-card h3 {
+    color: #46533d;
+    font-size: 15px;
+    font-weight: normal;
+    margin: 8px 0;
+}
+
+.stars {
+    direction: ltr;
+    unicode-bidi: bidi-override;
+    margin: 8px 0;
+}
+
+.stars button {
+    border: none;
+    background: none;
+    color: #b8b19e;
+    font-size: 21px;
+    cursor: pointer;
+    padding: 1px;
+}
+
+.stars button.active { color: #b28a35; }
+
+.note-link {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 6px 10px;
+    color: #596747;
+    border: 1px solid #89956e;
+    text-decoration: none;
+    font-size: 12px;
+    border-radius: 3px;
+}
+
+.note-link:hover {
+    background: #596747;
+    color: white;
+}
+
+.note-entry {
+    background: #ebe6da;
+    padding: 20px;
+    margin: 15px 0;
+    border-right: 3px solid #89956e;
+}
+
+.note-entry h3 {
+    color: #596747;
+    font-size: 17px;
+    font-weight: normal;
+}
+
+textarea {
+    width: 100%;
+    min-height: 110px;
+    padding: 12px;
+    background: #fffdf7;
+    border: 1px solid #c9c8b8;
+    font-family: Tahoma;
+    font-size: 13px;
+    resize: vertical;
+}
+
+.save-button {
+    background: #596747;
+    color: white;
+    border: none;
+    padding: 9px 18px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-family: Tahoma;
+    border-radius: 3px;
+}
+
+.save-button:hover { background: #46533d; }
+
+.note-status {
+    font-size: 12px;
+    color: #596747;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    background: #ebe6da;
+    padding: 22px;
+    flex: 1 1 250px;
+}
+
+.card h3 {
+    color: #596747;
+    font-weight: normal;
+}
+
+.about {
+    background: #ebe6da;
+    padding: 25px;
+}
+
+footer {
+    background: #596747;
+    color: #f5f1e8;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    header h1 { font-size: 32px; }
+
+    .book-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .book-cover,
+    .cover-placeholder {
+        height: 180px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header id="home">
+    <h1>در سایهٔ سرو</h1>
+    <p>کتاب‌ها، یادداشت‌ها و جهان‌های ناتمام</p>
+</header>
+
+<nav>
+    <a href="#home">خانه</a>
+    <a href="#library">کتابخانهٔ من</a>
+    <a href="#notes">یادداشت‌ها</a>
+    <a href="#essays">جستارها</a>
+    <a href="#gallery">گالری</a>
+    <a href="#about">دربارهٔ من</a>
+</nav>
+
+<main>
+
+<section class="intro">
+    <h2>به جهان من خوش آمدید</h2>
+    <p>
+        اینجا گوشه‌ای برای کتاب‌ها، اندیشه‌ها و کلماتی است
+        که پس از خواندن، در ذهن باقی می‌مانند.
+    </p>
+</section>
+
+<section id="library">
+    <h2>کتابخانهٔ من</h2>
+    <p>مجموعه‌ای از کتاب‌هایی که به شکلی در من باقی مانده‌اند.</p>
+
+    <input
+        class="search-box"
+        type="text"
+        id="searchInput"
+        placeholder="نام کتاب مورد نظرت را جست‌وجو کن..."
+        oninput="searchBooks()"
+    >
+
+    <div class="book-grid" id="bookGrid"></div>
+    <p id="noResults" style="display:none;">کتابی با این عنوان پیدا نشد.</p>
+</section>
+
+<section id="notes">
+    <h2>یادداشت‌های خواندن</h2>
+    <p>برای هر کتاب می‌توانی یادداشت شخصی خودت را ثبت کنی.</p>
+    <div id="notesContainer"></div>
+</section>
+
+<section id="essays">
+    <h2>جستارها و نوشته‌ها</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>زنان و ادبیات</h3>
+            <p>تأملاتی دربارهٔ زنان، روایت‌ها و جهان ادبیات.</p>
+        </div>
+
+        <div class="card">
+            <h3>دربارهٔ خواندن</h3>
+            <p>یادداشت‌هایی دربارهٔ تجربهٔ خواندن و تأثیر کتاب‌ها.</p>
+        </div>
+    </div>
+</section>
+
+<section id="gallery">
+    <h2>گالری</h2>
+    <p>تصاویری از کتاب‌ها، لحظه‌های خواندن و جزئیات کوچک روزمره.</p>
+</section>
+
+<section id="about">
+    <h2>دربارهٔ من</h2>
+
+    <div class="about">
+        <h3>Mahzad Parsi</h3>
+        <p>
+            خواننده‌ای علاقه‌مند به ادبیات، اندیشه و نوشتن.
+            این وب‌سایت فضایی است برای ثبت آنچه می‌خوانم،
+            می‌اندیشم و می‌نویسم.
+        </p>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>در سایهٔ سرو | Under the Cypress</p>
+    <p>© 2026</p>
+</footer>
+
+<script>
+
+const books = [
+    "من پناهنده نیستم",
+    "اودیسه",
+    "مرگ و دختر جوان",
+    "شاهنامه فردوسی",
+    "زندگی واسیلی",
+    "جین ایر",
+    "طوبا و معنای شب",
+    "کنیزو",
+    "کور سرخی",
+    "چرا ادبیات",
+    "تنهایی پر هیاهو",
+    "آخرین روز یک محکوم به اعدام",
+    "کمونیسم رفت ما ماندیم و حتی خندیدیم",
+    "روان درمانی اگزیستانسیال",
+    "هملت",
+    "سرگذشت فلسف",
+    "شیطان و خدا",
+    "مالوا",
+    "داستان دو شهر",
+    "زن در ریگ روان",
+    "دن کیشوت (چهار جلد)",
+    "ابله",
+    "مرگ یزد گرد",
+    "نازنین",
+    "تسخیر شدگان",
+    "بازمانده روز",
+    "مرگ آرام",
+    "جنایت و مکافات",
+    "دشمن مردم",
+    "کالیگولا",
+    "همسایه ها",
+    "مرگ ایوان ایلیچ",
+    "خانه ادریسی‌ها",
+    "اتاقی از آن خود",
+    "سووشون",
+    "سمفونی مردگان",
+    "انجمن شاعران مرده",
+    "سال بلوا",
+    "عقاید یک دلقک",
+    "آدم‌خواران",
+    "شب‌های روشن",
+    "کافکا در کرانه",
+    "صدسال تنهایی",
+    "ریگ روان",
+    "مسخ",
+    "کشتن مرغ مینا",
+    "بابا لنگ دراز",
+    "آنشرلی در گرین گیبلز",
+    "بادبادک باز",
+    "موش‌ها و آدم‌ها",
+    "بیگانه",
+    "قلعه حیوانات",
+    "بلندی های بادگیر",
+    "۱۹۸۴"
+];
+
+// جلدهایی که خودمان به‌صورت دستی تعیین می‌کنیم
+const customCovers = {
+    "من پناهنده نیستم": "man-panahande-nistam.jpg"
+};
+
+function makeId(index) {
+    return "book-" + index;
+}
+
+function getRating(index) {
+    return Number(localStorage.getItem("rating-" + index) || 0);
+}
+
+function setRating(index, rating) {
+    localStorage.setItem("rating-" + index, rating);
+    showBooks();
+}
+
+// ساخت جلد جایگزین برای کتاب‌هایی که تصویرشان پیدا نمی‌شود
+function makePlaceholder(book) {
+    const placeholder = document.createElement("div");
+    placeholder.className = "cover-placeholder";
+
+    const symbol = document.createElement("span");
+    symbol.textContent = "❧";
+
+    const title = document.createElement("div");
+    title.textContent = book;
+
+    const label = document.createElement("small");
+    label.textContent = "در سایهٔ سرو";
+
+    placeholder.appendChild(symbol);
+    placeholder.appendChild(title);
+    placeholder.appendChild(label);
+
+    return placeholder;
+}
+
+// پیدا کردن جلد از Google Books
+async function getGoogleBooksCover(book) {
+    try {
+        const query = "intitle:" + book;
+
+        const url =
+            "https://www.googleapis.com/books/v1/volumes?q=" +
+            encodeURIComponent(query) +
+            "&maxResults=5&printType=books";
+
+        const response = await fetch(url);
+        if (!response.ok) return null;
+
+        const data = await response.json();
+
+        if (!data.items) return null;
+
+        for (const item of data.items) {
+            const images = item.volumeInfo?.imageLinks;
+
+            if (images) {
+                const image =
+                    images.thumbnail ||
+                    images.smallThumbnail;
+
+                if (image) {
+                    return image.replace("http://", "https://");
+                }
+            }
+        }
+    } catch (error) {
+        console.log("Google Books پیدا نشد:", book);
+    }
+
+    return null;
+}
+
+// جست‌وجوی جایگزین در Open Library
+async function getOpenLibraryCover(book) {
+    try {
+        const url =
+            "https://openlibrary.org/search.json?title=" +
+            encodeURIComponent(book) +
+            "&limit=5";
+
+        const response = await fetch(url);
+        if (!response.ok) return null;
+
+        const data = await response.json();
+
+        if (!data.docs) return null;
+
+        for (const item of data.docs) {
+            if (item.cover_i) {
+                return "https://covers.openlibrary.org/b/id/" +
+                    item.cover_i + "-M.jpg";
+            }
+        }
+    } catch (error) {
+        console.log("Open Library پیدا نشد:", book);
+    }
+
+    return null;
+}
+
+// دریافت جلد هر کتاب
+async function loadCover(book, image, placeholder) {
+
+    // ابتدا جلد دستی را بررسی می‌کنیم
+    if (customCovers[book]) {
+        image.src = customCovers[book];
+
+        image.onload = function() {
+            placeholder.remove();
+            image.style.display = "block";
+        };
+
+        image.onerror = function() {
+            image.remove();
+        };
+
+        return;
+    }
+
+    // اگر قبلاً جلد پیدا شده باشد، از حافظه استفاده می‌کنیم
+    const savedCover = localStorage.getItem("cover-" + book);
+
+    if (savedCover) {
+        image.src = savedCover;
+
+        image.onload = function() {
+            placeholder.remove();
+            image.style.display = "block";
+        };
+
+        image.onerror = function() {
+            localStorage.removeItem("cover-" + book);
+            findCoverOnline(book, image, placeholder);
+        };
+
+        return;
+    }
+
+    findCoverOnline(book, image, placeholder);
+}
+
+async function findCoverOnline(book, image, placeholder) {
+
+    let coverUrl = await getGoogleBooksCover(book);
+
+    if (!coverUrl) {
+        coverUrl = await getOpenLibraryCover(book);
+    }
+
+    if (!coverUrl) return;
+
+    image.onload = function() {
+        localStorage.setItem("cover-" + book, coverUrl);
+        placeholder.remove();
+        image.style.display = "block";
+    };
+
+    image.onerror = async function() {
+        image.style.display = "none";
+        localStorage.removeItem("cover-" + book);
+
+        const alternative = await getOpenLibraryCover(book);
+
+        if (alternative && alternative !== coverUrl) {
+            image.onload = function() {
+                localStorage.setItem("cover-" + book, alternative);
+                placeholder.remove();
+                image.style.display = "block";
+            };
+
+            image.src = alternative;
+        }
+    };
+
+    image.src = coverUrl;
+}
+
+function showBooks(list = books) {
+    const grid = document.getElementById("bookGrid");
+    grid.innerHTML = "";
+
+    list.forEach(book => {
+        const index = books.indexOf(book);
+        const rating = getRating(index);
+
+        const card = document.createElement("div");
+        card.className = "book-card";
+
+        const placeholder = makePlaceholder(book);
+
+        const cover = document.createElement("img");
+        cover.className = "book-cover";
+        cover.alt = "جلد " + book;
+        cover.style.display = "none";
+
+        card.appendChild(placeholder);
+        card.appendChild(cover);
+
+        loadCover(book, cover, placeholder);
+
+        const title = document.createElement("h3");
+        title.textContent = book;
+
+        const stars = document.createElement("div");
+        stars.className = "stars";
+
+        for (let i = 1; i <= 5; i++) {
+            const star = document.createElement("button");
+            star.type = "button";
+            star.textContent = "★";
+
+            if (i <= rating) {
+                star.classList.add("active");
+            }
+
+            star.title = i + " ستاره";
+            star.onclick = () => setRating(index, i);
+            stars.appendChild(star);
+        }
+
+        const noteLink = document.createElement("a");
+        noteLink.className = "note-link";
+        noteLink.href = "#" + makeId(index);
+        noteLink.textContent = "یادداشت من دربارهٔ این کتاب";
+
+        card.appendChild(title);
+        card.appendChild(stars);
+        card.appendChild(noteLink);
+
+        grid.appendChild(card);
+    });
+
+    document.getElementById("noResults").style.display =
+        list.length === 0 ? "block" : "none";
+}
+
+function searchBooks() {
+    const query = document.getElementById("searchInput").value.trim();
+
+    const results = books.filter(book =>
+        book.includes(query)
+    );
+
+    showBooks(results);
+}
+
+function showNotes() {
+    const container = document.getElementById("notesContainer");
+    container.innerHTML = "";
+
+    books.forEach((book, index) => {
+        const entry = document.createElement("div");
+        entry.className = "note-entry";
+        entry.id = makeId(index);
+
+        const title = document.createElement("h3");
+        title.textContent = book;
+
+        const area = document.createElement("textarea");
+        area.placeholder =
+            "یادداشت‌ها و برداشت‌هایت دربارهٔ این کتاب را اینجا بنوی...";
+        area.value = localStorage.getItem("note-" + index) || "";
+
+        const button = document.createElement("button");
+        button.className = "save-button";
+        button.textContent = "ذخیرهٔ یادداشت";
+
+        const status = document.createElement("p");
+        status.className = "note-status";
+
+        button.onclick = function() {
+            localStorage.setItem("note-" + index, area.value);
+            status.textContent = "یادداشتت در این مرورگر ذخیره شد.";
+        };
+
+        entry.appendChild(title);
+        entry.appendChild(area);
+        entry.appendChild(button);
+        entry.appendChild(status);
+
+        container.appendChild(entry);
+    });
+}
+
+showBooks();
+showNotes();
+
+</script>
+
+</body>
+</html>
