@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -166,7 +165,7 @@ h2 {
     margin-bottom: 12px;
 }
 
-.cover-placeholder {
+.cover-v2-placeholder {
     width: 100%;
     height: 225px;
     margin-bottom: 12px;
@@ -182,13 +181,13 @@ h2 {
     line-height: 1.8;
 }
 
-.cover-placeholder span {
+.cover-v2-placeholder span {
     font-family: Georgia, serif;
     font-size: 27px;
     color: #d8d0b8;
 }
 
-.cover-placeholder small {
+.cover-v2-placeholder small {
     font-size: 12px;
     margin-top: 8px;
 }
@@ -334,7 +333,7 @@ footer {
     }
 
     .book-cover,
-    .cover-placeholder {
+    .cover-v2-placeholder {
         height: 180px;
     }
 }
@@ -376,6 +375,7 @@ footer {
 <section id="library">
     <h2>کتابخانهٔ من</h2>
     <p>مجموعه‌ای از کتاب‌هایی که به شکلی در من باقی مانده‌اند.</p>
+    <p style="font-size:12px;color:#777;">ترتیب جست‌وجوی جلد: طاقچه، ایران‌کتاب، Google Books و Open Library.</p>
 
     <input
         class="search-box"
@@ -545,7 +545,7 @@ function setRating(index, rating) {
 
 function makePlaceholder(book) {
     const placeholder = document.createElement("div");
-    placeholder.className = "cover-placeholder";
+    placeholder.className = "cover-v2-placeholder";
 
     const symbol = document.createElement("span");
     symbol.textContent = "❧";
@@ -633,7 +633,7 @@ async function loadCover(book, image, placeholder) {
         return;
     }
 
-    const savedCover = localStorage.getItem("cover-" + book);
+    const savedCover = localStorage.getItem("cover-v2-" + book);
 
     if (savedCover) {
         image.onload = function() {
@@ -642,7 +642,7 @@ async function loadCover(book, image, placeholder) {
         };
 
         image.onerror = function() {
-            localStorage.removeItem("cover-" + book);
+            localStorage.removeItem("cover-v2-" + book);
             findCoverOnline(book, image, placeholder);
         };
 
@@ -653,8 +653,44 @@ async function loadCover(book, image, placeholder) {
     findCoverOnline(book, image, placeholder);
 }
 
-async function findCoverOnline(book, image, placeholder) {
+async function getLocalIranianCover(book) {
+    try {
+        const author = authors[book] || "";
+        const params = new URLSearchParams({ title: book, author });
+        const response = await fetch(`/api/cover?${params.toString()}`);
+        if (!response.ok) return null;
+        const data = await response.json();
+        return data && data.image ? data : null;
+    } catch (error) {
+        console.warn("جست‌وجوی محلی طاقچه/ایران‌کتاب در دسترس نیست:", error);
+        return null;
+    }
+}
 
+async function findCoverOnline(book, image, placeholder) {
+    // اول طاقچه و ایران‌کتاب از طریق برنامهٔ محلی بررسی می‌شوند.
+    const iranianResult = await getLocalIranianCover(book);
+
+    if (iranianResult && iranianResult.image) {
+        image.onload = function() {
+            localStorage.setItem("cover-v2-" + book, image.src);
+            placeholder.remove();
+            image.style.display = "block";
+        };
+
+        image.onerror = function() {
+            image.style.display = "none";
+            findCoverFromInternationalSources(book, image, placeholder);
+        };
+
+        image.src = iranianResult.image;
+        return;
+    }
+
+    await findCoverFromInternationalSources(book, image, placeholder);
+}
+
+async function findCoverFromInternationalSources(book, image, placeholder) {
     let coverUrl = await getGoogleBooksCover(book);
 
     if (!coverUrl) {
@@ -664,20 +700,20 @@ async function findCoverOnline(book, image, placeholder) {
     if (!coverUrl) return;
 
     image.onload = function() {
-        localStorage.setItem("cover-" + book, coverUrl);
+        localStorage.setItem("cover-v2-" + book, coverUrl);
         placeholder.remove();
         image.style.display = "block";
     };
 
     image.onerror = async function() {
         image.style.display = "none";
-        localStorage.removeItem("cover-" + book);
+        localStorage.removeItem("cover-v2-" + book);
 
         const alternative = await getOpenLibraryCover(book);
 
         if (alternative && alternative !== coverUrl) {
             image.onload = function() {
-                localStorage.setItem("cover-" + book, alternative);
+                localStorage.setItem("cover-v2-" + book, alternative);
                 placeholder.remove();
                 image.style.display = "block";
             };
