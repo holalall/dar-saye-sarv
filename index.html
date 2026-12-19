@@ -297,67 +297,60 @@ footer{
 
 <script>
 
-/*
-  title       = عنوانی که در سایت نمایش داده می‌شود
-  author      = نام نویسنده‌ای که در سایت نمایش داده می‌شود
-  searchTitle = عنوانی که برای پیدا کردن جلد جست‌وجو می‌شود
-  searchAuthor= نام نویسنده برای جست‌وجوی جلد
-*/
-
 const books = [
 
 {title:"من پناهنده نیستم",author:"رضوی عاشور",searchTitle:"A Woman from Tantoura",searchAuthor:"Radwa Ashour"},
-  {title:"اودیسه",author:"هومر",searchTitle:"The Odyssey",searchAuthor:"Homer"},
-  {title:"مرگ و دوشیزه",author:"آریل دورفمان",searchTitle:"Death and the Maiden",searchAuthor:"Ariel Dorfman"},
-  {title:"شاهنامه فردوسی",author:"ابوالقاسم فردوسی",searchTitle:"Shahnameh",searchAuthor:"Ferdowsi"},
-  {title:"زندگی واسیلی",author:"لئونید آندریف",searchTitle:"The Life of Vasily of Thebes",searchAuthor:"Leonid Andreyev"},
-  {title:"جین ایر",author:"شارلوت برونته",searchTitle:"Jane Eyre",searchAuthor:"Charlotte Bronte"},
-  {title:"طوبا و معنای شب",author:"شهرنوش پارسی‌پور",searchTitle:"Touba and the Meaning of Night",searchAuthor:"Shahrnush Parsipur"},
-  {title:"کنیزو",author:"منیرو روانی‌پور",searchTitle:"Kanizu",searchAuthor:"Moniru Ravanipur"},
-  {title:"کورسرخی؛ روایت‌هایی از جان و جنگ",author:"عالیه عطایی",searchTitle:"کورسرخی",searchAuthor:"عالیه عطایی"},
-  {title:"چرا ادبیات؟",author:"ماریو بارگاس یوسا",searchTitle:"Why Literature?",searchAuthor:"Mario Vargas Llosa"},
-  {title:"تنهایی پرهیاهو",author:"بوهومیل هرابال",searchTitle:"Příliš hlučná samota",searchAuthor:"Bohumil Hrabal"},
-  {title:"آخرین روز یک محکوم به اعدام",author:"ویکتور هوگو",searchTitle:"Le Dernier Jour d'un condamné",searchAuthor:"Victor Hugo"},
-  {title:"کمونیسم رفت، ما ماندیم و حتی خندیدیم",author:"اسلاونکا دراکولیچ",searchTitle:"How We Survived Communism and Even Laughed",searchAuthor:"Slavenka Drakulic"},
-  {title:"روان‌درمانی اگزیستانسیال",author:"اروین د. یالوم",searchTitle:"Existential Psychotherapy",searchAuthor:"Irvin D Yalom"},
-  {title:"هملت",author:"ویلیام شکسپیر",searchTitle:"Hamlet",searchAuthor:"William Shakespeare"},
-  {title:"سرگذشت فلسفه",author:"ویل دورانت",searchTitle:"The Story of Philosophy",searchAuthor:"Will Durant"},
-  {title:"شیطان و خدا",author:"ژان پل سارتر",searchTitle:"Le Diable et le Bon Dieu",searchAuthor:"Jean-Paul Sartre"},
-  {title:"مالوا",author:"ماکسیم گورکی",searchTitle:"Malva",searchAuthor:"Maxim Gorky"},
-  {title:"داستان دو شهر",author:"چارلز دیکنز",searchTitle:"A Tale of Two Cities",searchAuthor:"Charles Dickens"},
-  {title:"زن در ریگ روان",author:"کوبو آبه",searchTitle:"The Woman in the Dunes",searchAuthor:"Kobo Abe"},
-  {title:"ابله",author:"فئودور داستایفسکی",searchTitle:"The Idiot",searchAuthor:"Fyodor Dostoevsky"},
-  {title:"مرگ یزدگرد",author:"بهرام بیضایی",searchTitle:"مرگ یزدگرد",searchAuthor:"بهرام بیضایی"},
-  {title:"نازنین",author:"فئودور داستایفسکی",searchTitle:"A Gentle Creature",searchAuthor:"Fyodor Dostoevsky"},
-  {title:"بازماندهٔ روز",author:"کازوئو ایشی‌گورو",searchTitle:"The Remains of the Day",searchAuthor:"Kazuo Ishiguro"},
-  {title:"یک مرگ بسیار آرام",author:"سیمون دوبووار",searchTitle:"Une mort très douce",searchAuthor:"Simone de Beauvoir"},
-  {title:"جنایت و مکافات",author:"فئودور داستایفسکی",searchTitle:"Crime and Punishment",searchAuthor:"Fyodor Dostoevsky"},
-  {title:"دشمن مردم",author:"هنریک ایبسن",searchTitle:"An Enemy of the People",searchAuthor:"Henrik Ibsen"},
-  {title:"کالیگولا",author:"آلبر کامو",searchTitle:"Caligula",searchAuthor:"Albert Camus"},
-  {title:"همسایه‌ها",author:"احمد محمود",searchTitle:"همسایه‌ها",searchAuthor:"احمد محمود"},
-  {title:"مرگ ایوان ایلیچ",author:"لئو تولستوی",searchTitle:"The Death of Ivan Ilyich",searchAuthor:"Leo Tolstoy"},
-  {title:"خانهٔ ادریسی‌ها",author:"غزاله علیزاده",searchTitle:"خانه ادریسی‌ها",searchAuthor:"غزاله علیزاده"},
-  {title:"اتاقی از آن خود",author:"ویرجینیا وولف",searchTitle:"A Room of One's Own",searchAuthor:"Virginia Woolf"},
-  {title:"سووشون",author:"سیمین دانشور",searchTitle:"A Persian Requiem",searchAuthor:"Simin Daneshvar"},
-  {title:"سمفونی مردگان",author:"عباس معروفی",searchTitle:"سمفونی مردگان",searchAuthor:"عباس معروفی"},
-  {title:"انجمن شاعران مرده",author:"ان. اچ. کلاین‌بام",searchTitle:"Dead Poets Society",searchAuthor:"N H Kleinbaum"},
-  {title:"سال بلوا",author:"عباس معروفی",searchTitle:"سال بلوا",searchAuthor:"عباس معروفی"},
-  {title:"عقاید یک دلقک",author:"هاینریش بل",searchTitle:"Ansichten eines Clowns",searchAuthor:"Heinrich Böll"},
-  {title:"آدم‌خواران",author:"ژان توله",searchTitle:"Les Cannibales",searchAuthor:"Jean Teulé"},
-  {title:"شب‌های روشن",author:"فئودور داستایفسکی",searchTitle:"White Nights",searchAuthor:"Fyodor Dostoevsky"},
-  {title:"کافکا در کرانه",author:"هاروکی موراکامی",searchTitle:"Kafka on the Shore",searchAuthor:"Haruki Murakami"},
-  {title:"صد سال تنهایی",author:"گابریل گارسیا مارکز",searchTitle:"One Hundred Years of Solitude",searchAuthor:"Gabriel Garcia Marquez"},
-  {title:"ریگ روان",author:"استیو تولتز",searchTitle:"Quicksand",searchAuthor:"Steve Toltz"},
-  {title:"مسخ",author:"فرانتس کافکا",searchTitle:"The Metamorphosis",searchAuthor:"Franz Kafka"},
-  {title:"کشتن مرغ مقلد",author:"هارپر لی",searchTitle:"To Kill a Mockingbird",searchAuthor:"Harper Lee"},
-  {title:"بابا لنگ‌دراز",author:"جین وبستر",searchTitle:"Daddy-Long-Legs",searchAuthor:"Jean Webster"},
-  {title:"آنه در گرین گیبلز",author:"لوسی ماد مونتگمری",searchTitle:"Anne of Green Gables",searchAuthor:"Lucy Maud Montgomery"},
-  {title:"بادبادک‌باز",author:"خالد حسینی",searchTitle:"The Kite Runner",searchAuthor:"Khaled Hosseini"},
-  {title:"موش‌ها و آدم‌ها",author:"جان اشتاین‌بک",searchTitle:"Of Mice and Men",searchAuthor:"John Steinbeck"},
-  {title:"بیگانه",author:"آلبر کامو",searchTitle:"The Stranger",searchAuthor:"Albert Camus"},
-  {title:"مزرعهٔ حیوانات",author:"جورج اورول",searchTitle:"Animal Farm",searchAuthor:"George Orwell"},
-  {title:"بلندی‌های بادگیر",author:"امیلی برونته",searchTitle:"Wuthering Heights",searchAuthor:"Emily Bronte"},
-  {title:"۱۹۸۴",author:"جورج اورول",searchTitle:"Nineteen Eighty-Four",searchAuthor:"George Orwell"}
+{title:"اودیسه",author:"هومر",searchTitle:"The Odyssey",searchAuthor:"Homer"},
+{title:"مرگ و دوشیزه",author:"آریل دورفمان",searchTitle:"Death and the Maiden",searchAuthor:"Ariel Dorfman"},
+{title:"شاهنامه فردوسی",author:"ابوالقاسم فردوسی",searchTitle:"Shahnameh",searchAuthor:"Ferdowsi"},
+{title:"زندگی واسیلی",author:"لئونید آندریف",searchTitle:"The Life of Vasily of Thebes",searchAuthor:"Leonid Andreyev"},
+{title:"جین ایر",author:"شارلوت برونته",searchTitle:"Jane Eyre",searchAuthor:"Charlotte Bronte"},
+{title:"طوبا و معنای شب",author:"شهرنوش پارسی‌پور",searchTitle:"Touba and the Meaning of Night",searchAuthor:"Shahrnush Parsipur"},
+{title:"کنیزو",author:"منیرو روانی‌پور",searchTitle:"Kanizu",searchAuthor:"Moniru Ravanipur"},
+{title:"کورسرخی؛ روایت‌هایی از جان و جنگ",author:"عالیه عطایی",searchTitle:"کورسرخی",searchAuthor:"عالیه عطایی"},
+{title:"چرا ادبیات؟",author:"ماریو بارگاس یوسا",searchTitle:"Why Literature?",searchAuthor:"Mario Vargas Llosa"},
+{title:"تنهایی پرهیاهو",author:"بوهومیل هرابال",searchTitle:"Příliš hlučná samota",searchAuthor:"Bohumil Hrabal"},
+{title:"آخرین روز یک محکوم به اعدام",author:"ویکتور هوگو",searchTitle:"Le Dernier Jour d'un condamné",searchAuthor:"Victor Hugo"},
+{title:"کمونیسم رفت، ما ماندیم و حتی خندیدیم",author:"اسلاونکا دراکولیچ",searchTitle:"How We Survived Communism and Even Laughed",searchAuthor:"Slavenka Drakulic"},
+{title:"روان‌درمانی اگزیستانسیال",author:"اروین د. یالوم",searchTitle:"Existential Psychotherapy",searchAuthor:"Irvin D Yalom"},
+{title:"هملت",author:"ویلیام شکسپیر",searchTitle:"Hamlet",searchAuthor:"William Shakespeare"},
+{title:"سرگذشت فلسفه",author:"ویل دورانت",searchTitle:"The Story of Philosophy",searchAuthor:"Will Durant"},
+{title:"شیطان و خدا",author:"ژان پل سارتر",searchTitle:"Le Diable et le Bon Dieu",searchAuthor:"Jean-Paul Sartre"},
+{title:"مالوا",author:"ماکسیم گورکی",searchTitle:"Malva",searchAuthor:"Maxim Gorky"},
+{title:"داستان دو شهر",author:"چارلز دیکنز",searchTitle:"A Tale of Two Cities",searchAuthor:"Charles Dickens"},
+{title:"زن در ریگ روان",author:"کوبو آبه",searchTitle:"The Woman in the Dunes",searchAuthor:"Kobo Abe"},
+{title:"ابله",author:"فئودور داستایفسکی",searchTitle:"The Idiot",searchAuthor:"Fyodor Dostoevsky"},
+{title:"مرگ یزدگرد",author:"بهرام بیضایی",searchTitle:"مرگ یزدگرد",searchAuthor:"بهرام بیضایی"},
+{title:"نازنین",author:"فئودور داستایفسکی",searchTitle:"A Gentle Creature",searchAuthor:"Fyodor Dostoevsky"},
+{title:"بازماندهٔ روز",author:"کازوئو ایشی‌گورو",searchTitle:"The Remains of the Day",searchAuthor:"Kazuo Ishiguro"},
+{title:"یک مرگ بسیار آرام",author:"سیمون دوبووار",searchTitle:"Une mort très douce",searchAuthor:"Simone de Beauvoir"},
+{title:"جنایت و مکافات",author:"فئودور داستایفسکی",searchTitle:"Crime and Punishment",searchAuthor:"Fyodor Dostoevsky"},
+{title:"دشمن مردم",author:"هنریک ایبسن",searchTitle:"An Enemy of the People",searchAuthor:"Henrik Ibsen"},
+{title:"کالیگولا",author:"آلبر کامو",searchTitle:"Caligula",searchAuthor:"Albert Camus"},
+{title:"همسایه‌ها",author:"احمد محمود",searchTitle:"همسایه‌ها",searchAuthor:"احمد محمود"},
+{title:"مرگ ایوان ایلیچ",author:"لئو تولستوی",searchTitle:"The Death of Ivan Ilyich",searchAuthor:"Leo Tolstoy"},
+{title:"خانهٔ ادریسی‌ها",author:"غزاله علیزاده",searchTitle:"خانه ادریسی‌ها",searchAuthor:"غزاله علیزاده"},
+{title:"اتاقی از آن خود",author:"ویرجینیا وولف",searchTitle:"A Room of One's Own",searchAuthor:"Virginia Woolf"},
+{title:"سووشون",author:"سیمین دانشور",searchTitle:"A Persian Requiem",searchAuthor:"Simin Daneshvar"},
+{title:"سمفونی مردگان",author:"عباس معروفی",searchTitle:"سمفونی مردگان",searchAuthor:"عباس معروفی"},
+{title:"انجمن شاعران مرده",author:"ان. اچ. کلاین‌بام",searchTitle:"Dead Poets Society",searchAuthor:"N H Kleinbaum"},
+{title:"سال بلوا",author:"عباس معروفی",searchTitle:"سال بلوا",searchAuthor:"عباس معروفی"},
+{title:"عقاید یک دلقک",author:"هاینریش بل",searchTitle:"Ansichten eines Clowns",searchAuthor:"Heinrich Böll"},
+{title:"آدم‌خواران",author:"ژان توله",searchTitle:"Les Cannibales",searchAuthor:"Jean Teulé"},
+{title:"شب‌های روشن",author:"فئودور داستایفسکی",searchTitle:"White Nights",searchAuthor:"Fyodor Dostoevsky"},
+{title:"کافکا در کرانه",author:"هاروکی موراکامی",searchTitle:"Kafka on the Shore",searchAuthor:"Haruki Murakami"},
+{title:"صد سال تنهایی",author:"گابریل گارسیا مارکز",searchTitle:"One Hundred Years of Solitude",searchAuthor:"Gabriel Garcia Marquez"},
+{title:"ریگ روان",author:"استیو تولتز",searchTitle:"Quicksand",searchAuthor:"Steve Toltz"},
+{title:"مسخ",author:"فرانتس کافکا",searchTitle:"The Metamorphosis",searchAuthor:"Franz Kafka"},
+{title:"کشتن مرغ مقلد",author:"هارپر لی",searchTitle:"To Kill a Mockingbird",searchAuthor:"Harper Lee"},
+{title:"بابا لنگ‌دراز",author:"جین وبستر",searchTitle:"Daddy-Long-Legs",searchAuthor:"Jean Webster"},
+{title:"آنه در گرین گیبلز",author:"لوسی ماد مونتگمری",searchTitle:"Anne of Green Gables",searchAuthor:"Lucy Maud Montgomery"},
+{title:"بادبادک‌باز",author:"خالد حسینی",searchTitle:"The Kite Runner",searchAuthor:"Khaled Hosseini"},
+{title:"موش‌ها و آدم‌ها",author:"جان اشتاین‌بک",searchTitle:"Of Mice and Men",searchAuthor:"John Steinbeck"},
+{title:"بیگانه",author:"آلبر کامو",searchTitle:"The Stranger",searchAuthor:"Albert Camus"},
+{title:"مزرعهٔ حیوانات",author:"جورج اورول",searchTitle:"Animal Farm",searchAuthor:"George Orwell"},
+{title:"بلندی‌های بادگیر",author:"امیلی برونته",searchTitle:"Wuthering Heights",searchAuthor:"Emily Bronte"},
+{title:"۱۹۸۴",author:"جورج اورول",searchTitle:"Nineteen Eighty-Four",searchAuthor:"George Orwell"}
 
 ];
 
@@ -374,41 +367,53 @@ function setRating(index,rating){
   showBooks();
 }
 
-/* جست‌وجوی جلد در Google Books */
+/* ذخیرهٔ موقت نتیجهٔ جست‌وجوی جلدها */
+const coverCache=new Map();
+
+/* جست‌وجو در Google Books با چند شیوه */
 async function getGoogleBooksCover(book){
-  try{
-    let query='intitle:"'+book.searchTitle+'"';
 
-    if(book.searchAuthor){
-      query+=' inauthor:"'+book.searchAuthor+'"';
-    }
+  const queries=[
+    'intitle:"'+book.searchTitle+'" inauthor:"'+book.searchAuthor+'"',
+    book.searchTitle+" "+book.searchAuthor
+  ];
 
-    const url=
-      "https://www.googleapis.com/books/v1/volumes?q="+
-      encodeURIComponent(query)+
-      "&maxResults=8&printType=books";
+  for(const query of queries){
+    try{
+      const url=
+        "https://www.googleapis.com/books/v1/volumes?q="+
+        encodeURIComponent(query)+
+        "&maxResults=10&printType=books";
 
-    const response=await fetch(url);
-    if(!response.ok)return null;
+      const response=await fetch(url);
 
-    const data=await response.json();
-    if(!data.items)return null;
+      if(!response.ok)continue;
 
-    for(const item of data.items){
-      const info=item.volumeInfo;
-      const images=info?.imageLinks;
+      const data=await response.json();
 
-      if(images){
-        const image=images.thumbnail||images.smallThumbnail;
+      if(!data.items)continue;
+
+      for(const item of data.items){
+        const info=item.volumeInfo||{};
+        const images=info.imageLinks||{};
+
+        const image=
+          images.extraLarge||
+          images.large||
+          images.medium||
+          images.thumbnail||
+          images.smallThumbnail;
+
         if(image){
           return image
             .replace(/^http:/,"https:")
             .replace("&edge=curl","");
         }
       }
+
+    }catch(error){
+      console.log("Google Books:",book.title,error);
     }
-  }catch(error){
-    console.log("Google Books جلدی پیدا نکرد.");
   }
 
   return null;
@@ -416,95 +421,156 @@ async function getGoogleBooksCover(book){
 
 /* جست‌وجوی جایگزین در Open Library */
 async function getOpenLibraryCover(book){
-  try{
-    let query='title:"'+book.searchTitle+'"';
 
-    if(book.searchAuthor){
-      query+=' AND author:"'+book.searchAuthor+'"';
-    }
+  const attempts=[
+    "https://openlibrary.org/search.json?title="+
+      encodeURIComponent(book.searchTitle)+
+      "&author="+encodeURIComponent(book.searchAuthor)+
+      "&fields=title,author_name,cover_i&limit=10",
 
-    const url=
-      "https://openlibrary.org/search.json?q="+
-      encodeURIComponent(query)+
-      "&fields=title,author_name,cover_i&limit=8";
+    "https://openlibrary.org/search.json?q="+
+      encodeURIComponent(book.searchTitle+" "+book.searchAuthor)+
+      "&fields=title,author_name,cover_i&limit=10"
+  ];
 
-    const response=await fetch(url);
-    if(!response.ok)return null;
+  for(const url of attempts){
+    try{
+      const response=await fetch(url);
 
-    const data=await response.json();
-    if(!data.docs)return null;
+      if(!response.ok)continue;
 
-    for(const item of data.docs){
-      if(item.cover_i){
-        return "https://covers.openlibrary.org/b/id/"+
-          item.cover_i+"-M.jpg";
+      const data=await response.json();
+
+      if(!data.docs)continue;
+
+      for(const item of data.docs){
+        if(item.cover_i){
+          return "https://covers.openlibrary.org/b/id/"+
+            item.cover_i+"-M.jpg";
+        }
       }
+
+    }catch(error){
+      console.log("Open Library:",book.title,error);
     }
-  }catch(error){
-    console.log("Open Library جلدی پیدا نکرد.");
   }
 
   return null;
 }
 
-/* ذخیرهٔ موقت نتیجهٔ جست‌وجو برای جلوگیری از درخواست تکراری */
-const coverCache=new Map();
-
+/* مدیریت درخواست‌ها و جلوگیری از جست‌وجوی تکراری */
 async function findCover(book){
-  const cacheKey=book.searchTitle+"|"+book.searchAuthor;
 
-  if(coverCache.has(cacheKey)){
-    return coverCache.get(cacheKey);
+  const key=book.searchTitle+"|"+book.searchAuthor;
+
+  if(coverCache.has(key)){
+    return coverCache.get(key);
   }
 
   const task=(async()=>{
-    let cover=await getGoogleBooksCover(book);
+    let url=await getGoogleBooksCover(book);
 
-    if(!cover){
-      cover=await getOpenLibraryCover(book);
+    if(!url){
+      url=await getOpenLibraryCover(book);
     }
 
-    return cover;
+    return url;
   })();
 
-  coverCache.set(cacheKey,task);
+  coverCache.set(key,task);
+
   return task;
 }
 
-/* جایگاه جلد */
+/* بارگذاری واقعی تصویر و حفظ جایگاه سبز در صورت خطا */
+async function loadBookCover(book,placeholder){
+
+  if(placeholder.dataset.loading==="true")return;
+
+  placeholder.dataset.loading="true";
+
+  const url=await findCover(book);
+
+  if(!placeholder.isConnected)return;
+
+  if(!url){
+    placeholder.title="جلد برای این کتاب پیدا نشد";
+    return;
+  }
+
+  const image=new Image();
+  image.className="book-cover";
+  image.alt="جلد "+book.title;
+  image.loading="lazy";
+
+  image.onload=()=>{
+    if(placeholder.isConnected){
+      placeholder.replaceWith(image);
+    }
+  };
+
+  image.onerror=()=>{
+    image.remove();
+    placeholder.dataset.loading="false";
+    placeholder.title="بارگذاری جلد ناموفق بود";
+  };
+
+  image.src=url;
+}
+
+/* ساخت جایگاه جلد */
 function makeCover(book){
+
   const placeholder=document.createElement("div");
+
   placeholder.className="cover-placeholder";
   placeholder.setAttribute("aria-label","جایگاه جلد کتاب");
+  placeholder.title="در حال بررسی جلد کتاب";
 
-  findCover(book).then(url=>{
-    if(!url || !placeholder.isConnected)return;
+  if(coverObserver){
+    coverObserver.observe(placeholder);
+  }else{
+    loadBookCover(book,placeholder);
+  }
 
-    const image=document.createElement("img");
-    image.className="book-cover";
-    image.alt="جلد "+book.title;
-    image.src=url;
-
-    image.onload=()=>{
-      if(placeholder.isConnected){
-        placeholder.replaceWith(image);
-      }
-    };
-
-    image.onerror=()=>{
-      image.remove();
-    };
-  });
+  placeholder.dataset.title=book.searchTitle;
+  placeholder.dataset.author=book.searchAuthor;
 
   return placeholder;
 }
 
+/* بارگذاری جلدها فقط وقتی به محدودهٔ دید نزدیک شوند */
+const coverObserver=
+  "IntersectionObserver" in window
+    ? new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+
+            const placeholder=entry.target;
+
+            const book=books.find(item=>
+              item.searchTitle===placeholder.dataset.title &&
+              item.searchAuthor===placeholder.dataset.author
+            );
+
+            coverObserver.unobserve(placeholder);
+
+            if(book){
+              loadBookCover(book,placeholder);
+            }
+          }
+        });
+      },{rootMargin:"250px"})
+    : null;
+
 /* نمایش کتاب‌ها */
 function showBooks(list=books){
+
   const grid=document.getElementById("bookGrid");
   grid.innerHTML="";
 
   list.forEach(book=>{
+
     const index=books.indexOf(book);
 
     const card=document.createElement("article");
@@ -525,6 +591,7 @@ function showBooks(list=books){
     stars.className="stars";
 
     for(let i=1;i<=5;i++){
+
       const star=document.createElement("button");
       star.type="button";
       star.textContent="★";
@@ -536,6 +603,7 @@ function showBooks(list=books){
       }
 
       star.onclick=()=>setRating(index,i);
+
       stars.appendChild(star);
     }
 
@@ -554,8 +622,9 @@ function showBooks(list=books){
     list.length?"none":"block";
 }
 
-/* جست‌وجوی کتاب در کتابخانه */
+/* جست‌وجوی کتاب */
 function searchBooks(){
+
   const query=document
     .getElementById("searchInput")
     .value
@@ -573,10 +642,12 @@ function searchBooks(){
 
 /* یادداشت‌های شخصی */
 function showNotes(){
+
   const container=document.getElementById("notesContainer");
   container.innerHTML="";
 
   books.forEach((book,index)=>{
+
     const entry=document.createElement("div");
     entry.className="note-entry";
     entry.id=bookId(index);
