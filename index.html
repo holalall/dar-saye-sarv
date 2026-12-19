@@ -18,10 +18,30 @@ body {
 }
 
 header {
-    background: #596747;
+    background: #3f4b32;
     color: #fffdf5;
     text-align: center;
-    padding: 65px 20px;
+    padding: 22px 20px;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    direction: ltr;
+}
+
+.header-inner img {
+    height: 190px;
+    width: auto;
+    max-width: 24%;
+    object-fit: contain;
+}
+
+.header-title {
+    direction: rtl;
+    text-align: center;
 }
 
 header h1 {
@@ -31,6 +51,11 @@ header h1 {
     margin: 0;
 }
 
+.header-title p {
+    color: #e4e4d5;
+    font-size: 14px;
+    margin-top: 8px;
+}
 header p {
     color: #e4e4d5;
     font-size: 14px;
@@ -275,10 +300,28 @@ footer {
 <body>
 
 <header id="home">
-    <h1>در سایهٔ سرو</h1>
-    <p>کتاب‌ها، یادداشت‌ها و جهان‌های ناتمام</p>
+    <div class="header-inner">
+
+        <img src="cypress-illustrated.png" alt="سرو">
+
+        <div class="header-title">
+            <h1>در سایهٔ سرو</h1>
+            <p>آنچه می‌خوانم، آنچه می‌اندیشم و آنچه از من می‌ماند.</p>
+        </div>
+
+        <img src="cypress-illustrated.png" alt="سرو">
+
+    </div>
 </header>
 
+    </div>
+</header>
+
+        <img src="cypress-illustrated.png"
+             alt="سرو دوم">
+
+    </div>
+</header>
 <nav>
     <a href="#home">خانه</a>
     <a href="#library">کتابخانهٔ من</a>
