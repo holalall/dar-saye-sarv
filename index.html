@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -165,31 +166,30 @@ h2 {
     margin-bottom: 12px;
 }
 
+/* Cypress placeholder */
+
 .cover-v2-placeholder {
     width: 100%;
     height: 225px;
     margin-bottom: 12px;
     background: var(--green);
-    color: var(--cream);
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 15px;
     border: 7px double #d7cfb9;
-    text-align: center;
-    line-height: 1.8;
 }
 
-.cover-v2-placeholder span {
-    font-family: Georgia, serif;
-    font-size: 27px;
-    color: #d8d0b8;
+.cover-v2-placeholder .cypress-symbol {
+    display: block;
+    width: 82px;
+    height: 145px;
+    color: #e5dfc9;
 }
 
-.cover-v2-placeholder small {
-    font-size: 12px;
-    margin-top: 8px;
+.cover-v2-placeholder .cypress-symbol svg {
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
 .book-card h3 {
@@ -375,7 +375,9 @@ footer {
 <section id="library">
     <h2>کتابخانهٔ من</h2>
     <p>مجموعه‌ای از کتاب‌هایی که به شکلی در من باقی مانده‌اند.</p>
-    <p style="font-size:12px;color:#777;">ترتیب جست‌وجوی جلد: طاقچه، ایران‌کتاب، Google Books و Open Library.</p>
+    <p style="font-size:12px;color:#777;">
+        جلد کتاب‌ها فقط از طاقچه و ایران‌کتاب جست‌وجو می‌شود.
+    </p>
 
     <input
         class="search-box"
@@ -517,17 +519,13 @@ const authors = {
     "مسخ": "فرانتس کافکا",
     "کشتن مرغ مینا": "هارپر لی",
     "بابا لنگ دراز": "جین وبستر",
-    "آنشرلی در گرین گیبلز": "ال. ام. مونتگمری",
+    "آنشرلی در گرین گیبلز": "ال. ام. مونتگومری",
     "بادبادک باز": "خالد حسینی",
     "موش‌ها و آدم‌ها": "جان اشتاین‌بک",
     "بیگانه": "آلبر کامو",
     "قلعه حیوانات": "جورج اورول",
     "بلندی های بادگیر": "امیلی برونته",
     "۱۹۸۴": "جورج اورول"
-};
-
-const customCovers = {
-    "من پناهنده نیستم": "man-panahande-nistam.jpg"
 };
 
 function makeId(index) {
@@ -543,97 +541,57 @@ function setRating(index, rating) {
     showBooks();
 }
 
-function makePlaceholder(book) {
+/* جلد جایگزین با نماد سرو */
+
+function makePlaceholder() {
     const placeholder = document.createElement("div");
     placeholder.className = "cover-v2-placeholder";
+    placeholder.setAttribute("aria-label", "نماد سرو");
 
     const symbol = document.createElement("span");
-    symbol.textContent = "❧";
+    symbol.className = "cypress-symbol";
 
-    const title = document.createElement("div");
-    title.textContent = book;
+    symbol.innerHTML = `
+        <svg viewBox="0 0 100 170"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="سرو">
 
-    const label = document.createElement("small");
-    label.textContent = "در سایهٔ سرو";
+            <path d="M50 5
+                C45 19 36 27 39 37
+                C29 39 24 48 29 56
+                C18 59 14 70 22 78
+                C10 83 9 96 19 103
+                C8 111 13 125 27 128
+                C25 138 35 144 50 144
+                C65 144 75 138 73 128
+                C87 125 92 111 81 103
+                C91 96 90 83 78 78
+                C86 70 82 59 71 56
+                C76 48 71 39 61 37
+                C64 27 55 19 50 5Z"
+                fill="currentColor"/>
+
+            <path d="M46 139 L54 139 L57 163 L43 163 Z"
+                  fill="currentColor"/>
+
+            <path d="M50 22 L50 132"
+                  stroke="#3f4b32"
+                  stroke-width="1.4"
+                  opacity=".35"
+                  fill="none"/>
+        </svg>
+    `;
 
     placeholder.appendChild(symbol);
-    placeholder.appendChild(title);
-    placeholder.appendChild(label);
-
     return placeholder;
 }
 
-async function getGoogleBooksCover(book) {
-    try {
-        const url =
-            "https://www.googleapis.com/books/v1/volumes?q=" +
-            encodeURIComponent("intitle:" + book) +
-            "&maxResults=5&printType=books";
-
-        const response = await fetch(url);
-        if (!response.ok) return null;
-
-        const data = await response.json();
-        if (!data.items) return null;
-
-        for (const item of data.items) {
-            const images = item.volumeInfo?.imageLinks;
-
-            if (images) {
-                const image = images.thumbnail || images.smallThumbnail;
-                if (image) return image.replace("http://", "https://");
-            }
-        }
-    } catch (error) {
-        console.log("Google Books پیدا نشد:", book);
-    }
-
-    return null;
-}
-
-async function getOpenLibraryCover(book) {
-    try {
-        const url =
-            "https://openlibrary.org/search.json?title=" +
-            encodeURIComponent(book) +
-            "&limit=5";
-
-        const response = await fetch(url);
-        if (!response.ok) return null;
-
-        const data = await response.json();
-        if (!data.docs) return null;
-
-        for (const item of data.docs) {
-            if (item.cover_i) {
-                return "https://covers.openlibrary.org/b/id/" +
-                    item.cover_i + "-M.jpg";
-            }
-        }
-    } catch (error) {
-        console.log("Open Library پیدا نشد:", book);
-    }
-
-    return null;
-}
+/* دریافت جلد از سرور محلی */
 
 async function loadCover(book, image, placeholder) {
 
-    if (customCovers[book]) {
-        image.onload = function() {
-            placeholder.remove();
-            image.style.display = "block";
-        };
-
-        image.onerror = function() {
-            image.remove();
-        };
-
-        image.src = customCovers[book];
-        return;
-    }
-
-    const savedCover = localStorage.getItem("cover-v2-" + book);
+    const savedCover = localStorage.getItem("iranian-cover-" + book);
 
     if (savedCover) {
         image.onload = function() {
@@ -642,7 +600,7 @@ async function loadCover(book, image, placeholder) {
         };
 
         image.onerror = function() {
-            localStorage.removeItem("cover-v2-" + book);
+            localStorage.removeItem("iranian-cover-" + book);
             findCoverOnline(book, image, placeholder);
         };
 
@@ -653,77 +611,76 @@ async function loadCover(book, image, placeholder) {
     findCoverOnline(book, image, placeholder);
 }
 
+/* فقط طاقچه و ایران‌کتاب از طریق server.py */
+
 async function getLocalIranianCover(book) {
     try {
         const author = authors[book] || "";
-        const params = new URLSearchParams({ title: book, author });
-        const response = await fetch(`/api/cover?${params.toString()}`);
+
+        const params = new URLSearchParams({
+            title: book,
+            author: author
+        });
+
+        const response = await fetch(
+            `/api/cover?${params.toString()}`
+        );
+
         if (!response.ok) return null;
+
         const data = await response.json();
-        return data && data.image ? data : null;
+
+        return data && data.image ? data.image : null;
+
     } catch (error) {
-        console.warn("جست‌وجوی محلی طاقچه/ایران‌کتاب در دسترس نیست:", error);
+        console.warn(
+            "سرور جست‌وجوی طاقچه و ایران‌کتاب در دسترس نیست:",
+            error
+        );
+
         return null;
     }
 }
 
 async function findCoverOnline(book, image, placeholder) {
-    // اول طاقچه و ایران‌کتاب از طریق برنامهٔ محلی بررسی می‌شوند.
-    const iranianResult = await getLocalIranianCover(book);
 
-    if (iranianResult && iranianResult.image) {
-        image.onload = function() {
-            localStorage.setItem("cover-v2-" + book, image.src);
-            placeholder.remove();
-            image.style.display = "block";
-        };
+    const coverUrl = await getLocalIranianCover(book);
 
-        image.onerror = function() {
-            image.style.display = "none";
-            findCoverFromInternationalSources(book, image, placeholder);
-        };
-
-        image.src = iranianResult.image;
+    if (!coverUrl) {
+        console.log(
+            "در طاقچه و ایران‌کتاب جلدی پیدا نشد:",
+            book
+        );
         return;
     }
 
-    await findCoverFromInternationalSources(book, image, placeholder);
-}
-
-async function findCoverFromInternationalSources(book, image, placeholder) {
-    let coverUrl = await getGoogleBooksCover(book);
-
-    if (!coverUrl) {
-        coverUrl = await getOpenLibraryCover(book);
-    }
-
-    if (!coverUrl) return;
-
     image.onload = function() {
-        localStorage.setItem("cover-v2-" + book, coverUrl);
+        localStorage.setItem(
+            "iranian-cover-" + book,
+            coverUrl
+        );
+
         placeholder.remove();
         image.style.display = "block";
     };
 
-    image.onerror = async function() {
+    image.onerror = function() {
         image.style.display = "none";
-        localStorage.removeItem("cover-v2-" + book);
 
-        const alternative = await getOpenLibraryCover(book);
+        localStorage.removeItem(
+            "iranian-cover-" + book
+        );
 
-        if (alternative && alternative !== coverUrl) {
-            image.onload = function() {
-                localStorage.setItem("cover-v2-" + book, alternative);
-                placeholder.remove();
-                image.style.display = "block";
-            };
-
-            image.src = alternative;
-        }
+        console.warn(
+            "تصویر برگشتی از طاقچه یا ایران‌کتاب بارگذاری نشد:",
+            book
+        );
     };
 
     image.src = coverUrl;
 }
+
+/* نمایش کتاب‌ها */
 
 function showBooks(list = books) {
 
@@ -738,7 +695,7 @@ function showBooks(list = books) {
         const card = document.createElement("div");
         card.className = "book-card";
 
-        const placeholder = makePlaceholder(book);
+        const placeholder = makePlaceholder();
 
         const cover = document.createElement("img");
         cover.className = "book-cover";
@@ -755,17 +712,21 @@ function showBooks(list = books) {
 
         const author = document.createElement("p");
         author.className = "book-author";
-        author.textContent = authors[book] || "نام نویسنده ثبت نشده";
+        author.textContent =
+            authors[book] || "نام نویسنده ثبت نشده";
 
         const stars = document.createElement("div");
         stars.className = "stars";
 
         for (let i = 1; i <= 5; i++) {
+
             const star = document.createElement("button");
             star.type = "button";
             star.textContent = "★";
 
-            if (i <= rating) star.classList.add("active");
+            if (i <= rating) {
+                star.classList.add("active");
+            }
 
             star.title = i + " ستاره";
             star.onclick = () => setRating(index, i);
@@ -776,7 +737,8 @@ function showBooks(list = books) {
         const noteLink = document.createElement("a");
         noteLink.className = "note-link";
         noteLink.href = "#" + makeId(index);
-        noteLink.textContent = "یادداشت من دربارهٔ این کتاب";
+        noteLink.textContent =
+            "یادداشت من دربارهٔ این کتاب";
 
         card.appendChild(title);
         card.appendChild(author);
@@ -790,15 +752,28 @@ function showBooks(list = books) {
         list.length === 0 ? "block" : "none";
 }
 
+/* جست‌وجوی کتاب در کتابخانه */
+
 function searchBooks() {
-    const query = document.getElementById("searchInput").value.trim();
-    const results = books.filter(book => book.includes(query));
+
+    const query = document
+        .getElementById("searchInput")
+        .value.trim();
+
+    const results = books.filter(book =>
+        book.includes(query)
+    );
+
     showBooks(results);
 }
 
+/* یادداشت‌های شخصی */
+
 function showNotes() {
 
-    const container = document.getElementById("notesContainer");
+    const container =
+        document.getElementById("notesContainer");
+
     container.innerHTML = "";
 
     books.forEach((book, index) => {
@@ -811,8 +786,12 @@ function showNotes() {
         title.textContent = book;
 
         const area = document.createElement("textarea");
-        area.placeholder = "یادداشت‌ها و برداشت‌هایت دربارهٔ این کتاب را اینجا بنوی...";
-        area.value = localStorage.getItem("note-" + index) || "";
+
+        area.placeholder =
+            "یادداشت‌ها و برداشت‌هایت دربارهٔ این کتاب را اینجا بنوی...";
+
+        area.value =
+            localStorage.getItem("note-" + index) || "";
 
         const button = document.createElement("button");
         button.className = "save-button";
@@ -822,8 +801,14 @@ function showNotes() {
         status.className = "note-status";
 
         button.onclick = function() {
-            localStorage.setItem("note-" + index, area.value);
-            status.textContent = "یادداشتت در این مرورگر ذخیره شد.";
+
+            localStorage.setItem(
+                "note-" + index,
+                area.value
+            );
+
+            status.textContent =
+                "یادداشتت در این مرورگر ذخیره شد.";
         };
 
         entry.appendChild(title);
@@ -834,6 +819,8 @@ function showNotes() {
         container.appendChild(entry);
     });
 }
+
+/* اجرای اولیه */
 
 showBooks();
 showNotes();
