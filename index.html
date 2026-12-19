@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -24,8 +23,6 @@ body {
     font-family: Tahoma, sans-serif;
     line-height: 2;
 }
-
-/* Header */
 
 header {
     background: var(--green);
@@ -69,8 +66,6 @@ header h1 {
     margin: 8px 0 0;
 }
 
-/* Navigation */
-
 nav {
     background: #e7e1d3;
     text-align: center;
@@ -92,8 +87,6 @@ nav a:hover {
     color: var(--green-hover);
 }
 
-/* Main */
-
 main {
     max-width: 1100px;
     margin: 45px auto;
@@ -113,8 +106,6 @@ h2 {
     padding-bottom: 10px;
 }
 
-/* Introduction */
-
 .intro {
     text-align: center;
     padding: 25px 10px;
@@ -123,8 +114,6 @@ h2 {
 .intro p {
     font-size: 16px;
 }
-
-/* Search */
 
 .search-box {
     width: 100%;
@@ -136,8 +125,6 @@ h2 {
     font-size: 14px;
     margin: 15px 0 25px;
 }
-
-/* Books */
 
 .book-grid {
     display: grid;
@@ -157,16 +144,7 @@ h2 {
     transform: translateY(-4px);
 }
 
-.book-cover {
-    width: 100%;
-    height: 225px;
-    object-fit: contain;
-    background: #e0dacb;
-    display: block;
-    margin-bottom: 12px;
-}
-
-/* Cypress placeholder */
+/* جلد جایگزین */
 
 .cover-v2-placeholder {
     width: 100%;
@@ -192,6 +170,31 @@ h2 {
     height: 100%;
 }
 
+/* پیوندهای منابع جلد */
+
+.cover-sources {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 8px 0 4px;
+}
+
+.cover-source-link {
+    display: block;
+    padding: 5px 7px;
+    border: 1px solid #8c927e;
+    border-radius: 3px;
+    color: var(--green);
+    text-decoration: none;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.cover-source-link:hover {
+    background: var(--green);
+    color: #fffdf5;
+}
+
 .book-card h3 {
     color: var(--green);
     font-size: 15px;
@@ -204,8 +207,6 @@ h2 {
     font-size: 12px;
     margin: 0 0 8px;
 }
-
-/* Ratings */
 
 .stars {
     direction: ltr;
@@ -241,8 +242,6 @@ h2 {
     background: var(--green);
     color: white;
 }
-
-/* Notes */
 
 .note-entry {
     background: var(--card);
@@ -288,8 +287,6 @@ textarea {
     color: var(--green);
 }
 
-/* About */
-
 .about {
     background: var(--card);
     padding: 25px;
@@ -301,8 +298,6 @@ textarea {
     font-size: 21px;
 }
 
-/* Footer */
-
 footer {
     background: var(--green);
     color: var(--cream);
@@ -310,8 +305,6 @@ footer {
     padding: 25px;
     font-size: 13px;
 }
-
-/* Mobile */
 
 @media (max-width: 600px) {
     header { padding: 18px 10px; }
@@ -332,7 +325,6 @@ footer {
         gap: 12px;
     }
 
-    .book-cover,
     .cover-v2-placeholder {
         height: 180px;
     }
@@ -376,7 +368,7 @@ footer {
     <h2>کتابخانهٔ من</h2>
     <p>مجموعه‌ای از کتاب‌هایی که به شکلی در من باقی مانده‌اند.</p>
     <p style="font-size:12px;color:#777;">
-        جلد کتاب‌ها فقط از طاقچه و ایران‌کتاب جست‌وجو می‌شود.
+        برای جست‌وجوی جلد هر کتاب، از پیوندهای طاقچه و ایران‌کتاب استفاده کن.
     </p>
 
     <input
@@ -587,97 +579,51 @@ function makePlaceholder() {
     return placeholder;
 }
 
-/* دریافت جلد از سرور محلی */
+/* نسخهٔ سازگار با GitHub Pages */
 
-async function loadCover(book, image, placeholder) {
+function loadCover(book, image, placeholder) {
+    image.style.display = "none";
 
-    const savedCover = localStorage.getItem("iranian-cover-" + book);
-
-    if (savedCover) {
-        image.onload = function() {
-            placeholder.remove();
-            image.style.display = "block";
-        };
-
-        image.onerror = function() {
-            localStorage.removeItem("iranian-cover-" + book);
-            findCoverOnline(book, image, placeholder);
-        };
-
-        image.src = savedCover;
-        return;
-    }
-
-    findCoverOnline(book, image, placeholder);
-}
-
-/* فقط طاقچه و ایران‌کتاب از طریق server.py */
-
-async function getLocalIranianCover(book) {
-    try {
-        const author = authors[book] || "";
-
-        const params = new URLSearchParams({
-            title: book,
-            author: author
-        });
-
-        const response = await fetch(
-            `/api/cover?${params.toString()}`
-        );
-
-        if (!response.ok) return null;
-
-        const data = await response.json();
-
-        return data && data.image ? data.image : null;
-
-    } catch (error) {
-        console.warn(
-            "سرور جست‌وجوی طاقچه و ایران‌کتاب در دسترس نیست:",
-            error
-        );
-
-        return null;
+    if (!placeholder.isConnected) {
+        image.insertAdjacentElement("beforebegin", placeholder);
     }
 }
 
-async function findCoverOnline(book, image, placeholder) {
+/* پیوندهای طاقچه و ایران‌کتاب */
 
-    const coverUrl = await getLocalIranianCover(book);
+function makeCoverSourceLinks(book) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "cover-sources";
 
-    if (!coverUrl) {
-        console.log(
-            "در طاقچه و ایران‌کتاب جلدی پیدا نشد:",
-            book
-        );
-        return;
-    }
+    const sources = [
+        {
+            label: "جست‌وجو در طاقچه",
+            url: "https://taaghche.com/"
+        },
+        {
+            label: "جست‌وجو در ایران‌کتاب",
+            url: "https://www.iranketab.ir/"
+        }
+    ];
 
-    image.onload = function() {
-        localStorage.setItem(
-            "iranian-cover-" + book,
-            coverUrl
-        );
+    sources.forEach(source => {
+        const link = document.createElement("a");
 
-        placeholder.remove();
-        image.style.display = "block";
-    };
+        link.className = "cover-source-link";
+        link.href = source.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
 
-    image.onerror = function() {
-        image.style.display = "none";
+        link.textContent = source.label;
 
-        localStorage.removeItem(
-            "iranian-cover-" + book
-        );
+        link.title =
+            "برای پیدا کردن جلد «" + book +
+            "» عنوان کتاب را در سایت بازشده جست‌وجو کن.";
 
-        console.warn(
-            "تصویر برگشتی از طاقچه یا ایران‌کتاب بارگذاری نشد:",
-            book
-        );
-    };
+        wrapper.appendChild(link);
+    });
 
-    image.src = coverUrl;
+    return wrapper;
 }
 
 /* نمایش کتاب‌ها */
@@ -712,6 +658,7 @@ function showBooks(list = books) {
 
         const author = document.createElement("p");
         author.className = "book-author";
+
         author.textContent =
             authors[book] || "نام نویسنده ثبت نشده";
 
@@ -737,11 +684,13 @@ function showBooks(list = books) {
         const noteLink = document.createElement("a");
         noteLink.className = "note-link";
         noteLink.href = "#" + makeId(index);
+
         noteLink.textContent =
             "یادداشت من دربارهٔ این کتاب";
 
         card.appendChild(title);
         card.appendChild(author);
+        card.appendChild(makeCoverSourceLinks(book));
         card.appendChild(stars);
         card.appendChild(noteLink);
 
