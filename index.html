@@ -9,16 +9,26 @@
 <style>
 * { box-sizing: border-box; }
 
+:root {
+    --green: #3f4b32;
+    --green-hover: #20291b;
+    --cream: #f5f1e8;
+    --card: #ebe6da;
+    --border: #c9c8b8;
+}
+
 body {
     margin: 0;
-    background: #f5f1e8;
+    background: var(--cream);
     color: #343b30;
     font-family: Tahoma, sans-serif;
     line-height: 2;
 }
 
+/* Header */
+
 header {
-    background: #3f4b32;
+    background: var(--green);
     color: #fffdf5;
     text-align: center;
     padding: 22px 20px;
@@ -30,6 +40,8 @@ header {
     justify-content: center;
     gap: 35px;
     direction: ltr;
+    max-width: 1000px;
+    margin: auto;
 }
 
 .header-inner img {
@@ -54,12 +66,10 @@ header h1 {
 .header-title p {
     color: #e4e4d5;
     font-size: 14px;
-    margin-top: 8px;
+    margin: 8px 0 0;
 }
-header p {
-    color: #e4e4d5;
-    font-size: 14px;
-}
+
+/* Navigation */
 
 nav {
     background: #e7e1d3;
@@ -72,13 +82,17 @@ nav {
 
 nav a {
     display: inline-block;
-    color: #46533d;
+    color: var(--green);
     text-decoration: none;
     margin: 4px 10px;
     font-size: 13px;
 }
 
-nav a:hover { color: #89956e; }
+nav a:hover {
+    color: var(--green-hover);
+}
+
+/* Main */
 
 main {
     max-width: 1100px;
@@ -92,30 +106,38 @@ section {
 }
 
 h2 {
-    color: #596747;
+    color: var(--green);
     font-size: 25px;
     font-weight: normal;
-    border-bottom: 1px solid #c9c8b8;
+    border-bottom: 1px solid var(--border);
     padding-bottom: 10px;
 }
+
+/* Introduction */
 
 .intro {
     text-align: center;
     padding: 25px 10px;
 }
 
-.intro p { font-size: 16px; }
+.intro p {
+    font-size: 16px;
+}
+
+/* Search */
 
 .search-box {
     width: 100%;
     padding: 13px 16px;
-    border: 1px solid #c9c8b8;
+    border: 1px solid var(--border);
     background: #fffdf7;
     border-radius: 4px;
     font-family: Tahoma;
     font-size: 14px;
     margin: 15px 0 25px;
 }
+
+/* Books */
 
 .book-grid {
     display: grid;
@@ -124,14 +146,16 @@ h2 {
 }
 
 .book-card {
-    background: #ebe6da;
+    background: var(--card);
     padding: 13px;
     border-radius: 4px;
     text-align: center;
     transition: transform 0.2s;
 }
 
-.book-card:hover { transform: translateY(-4px); }
+.book-card:hover {
+    transform: translateY(-4px);
+}
 
 .book-cover {
     width: 100%;
@@ -146,8 +170,8 @@ h2 {
     width: 100%;
     height: 225px;
     margin-bottom: 12px;
-    background: #596747;
-    color: #f5f1e8;
+    background: var(--green);
+    color: var(--cream);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -170,11 +194,19 @@ h2 {
 }
 
 .book-card h3 {
-    color: #46533d;
+    color: var(--green);
     font-size: 15px;
     font-weight: normal;
-    margin: 8px 0;
+    margin: 8px 0 2px;
 }
+
+.book-author {
+    color: #666b5e;
+    font-size: 12px;
+    margin: 0 0 8px;
+}
+
+/* Ratings */
 
 .stars {
     direction: ltr;
@@ -191,33 +223,37 @@ h2 {
     padding: 1px;
 }
 
-.stars button.active { color: #b28a35; }
+.stars button.active {
+    color: #b28a35;
+}
 
 .note-link {
     display: inline-block;
     margin-top: 8px;
     padding: 6px 10px;
-    color: #596747;
-    border: 1px solid #89956e;
+    color: var(--green);
+    border: 1px solid var(--green);
     text-decoration: none;
     font-size: 12px;
     border-radius: 3px;
 }
 
 .note-link:hover {
-    background: #596747;
+    background: var(--green);
     color: white;
 }
 
+/* Notes */
+
 .note-entry {
-    background: #ebe6da;
+    background: var(--card);
     padding: 20px;
     margin: 15px 0;
-    border-right: 3px solid #89956e;
+    border-right: 3px solid var(--green);
 }
 
 .note-entry h3 {
-    color: #596747;
+    color: var(--green);
     font-size: 17px;
     font-weight: normal;
 }
@@ -227,14 +263,14 @@ textarea {
     min-height: 110px;
     padding: 12px;
     background: #fffdf7;
-    border: 1px solid #c9c8b8;
+    border: 1px solid var(--border);
     font-family: Tahoma;
     font-size: 13px;
     resize: vertical;
 }
 
 .save-button {
-    background: #596747;
+    background: var(--green);
     color: white;
     border: none;
     padding: 9px 18px;
@@ -244,45 +280,53 @@ textarea {
     border-radius: 3px;
 }
 
-.save-button:hover { background: #46533d; }
+.save-button:hover {
+    background: var(--green-hover);
+}
 
 .note-status {
     font-size: 12px;
-    color: #596747;
+    color: var(--green);
 }
 
-.cards {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-
-.card {
-    background: #ebe6da;
-    padding: 22px;
-    flex: 1 1 250px;
-}
-
-.card h3 {
-    color: #596747;
-    font-weight: normal;
-}
+/* About */
 
 .about {
-    background: #ebe6da;
+    background: var(--card);
     padding: 25px;
 }
 
+.about h3 {
+    color: var(--green);
+    font-weight: normal;
+    font-size: 21px;
+}
+
+/* Footer */
+
 footer {
-    background: #596747;
-    color: #f5f1e8;
+    background: var(--green);
+    color: var(--cream);
     text-align: center;
     padding: 25px;
     font-size: 13px;
 }
 
+/* Mobile */
+
 @media (max-width: 600px) {
-    header h1 { font-size: 32px; }
+    header { padding: 18px 10px; }
+
+    .header-inner { gap: 10px; }
+
+    .header-inner img {
+        height: 115px;
+        max-width: 23%;
+    }
+
+    header h1 { font-size: 27px; }
+
+    .header-title p { font-size: 11px; }
 
     .book-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -301,7 +345,6 @@ footer {
 
 <header id="home">
     <div class="header-inner">
-
         <img src="cypress-illustrated.png" alt="سرو">
 
         <div class="header-title">
@@ -310,24 +353,13 @@ footer {
         </div>
 
         <img src="cypress-illustrated.png" alt="سرو">
-
     </div>
 </header>
 
-    </div>
-</header>
-
-        <img src="cypress-illustrated.png"
-             alt="سرو دوم">
-
-    </div>
-</header>
 <nav>
     <a href="#home">خانه</a>
     <a href="#library">کتابخانهٔ من</a>
     <a href="#notes">یادداشت‌ها</a>
-    <a href="#essays">جستارها</a>
-    <a href="#gallery">گالری</a>
     <a href="#about">دربارهٔ من</a>
 </nav>
 
@@ -354,7 +386,10 @@ footer {
     >
 
     <div class="book-grid" id="bookGrid"></div>
-    <p id="noResults" style="display:none;">کتابی با این عنوان پیدا نشد.</p>
+
+    <p id="noResults" style="display:none;">
+        کتابی با این عنوان پیدا نشد.
+    </p>
 </section>
 
 <section id="notes">
@@ -363,32 +398,10 @@ footer {
     <div id="notesContainer"></div>
 </section>
 
-<section id="essays">
-    <h2>جستارها و نوشته‌ها</h2>
-
-    <div class="cards">
-        <div class="card">
-            <h3>زنان و ادبیات</h3>
-            <p>تأملاتی دربارهٔ زنان، روایت‌ها و جهان ادبیات.</p>
-        </div>
-
-        <div class="card">
-            <h3>دربارهٔ خواندن</h3>
-            <p>یادداشت‌هایی دربارهٔ تجربهٔ خواندن و تأثیر کتاب‌ها.</p>
-        </div>
-    </div>
-</section>
-
-<section id="gallery">
-    <h2>گالری</h2>
-    <p>تصاویری از کتاب‌ها، لحظه‌های خواندن و جزئیات کوچک روزمره.</p>
-</section>
-
 <section id="about">
     <h2>دربارهٔ من</h2>
-
     <div class="about">
-        <h3>Mahzad Parsi</h3>
+        <h3>مه‌زاد پارسی</h3>
         <p>
             خواننده‌ای علاقه‌مند به ادبیات، اندیشه و نوشتن.
             این وب‌سایت فضایی است برای ثبت آنچه می‌خوانم،
@@ -463,7 +476,56 @@ const books = [
     "۱۹۸۴"
 ];
 
-// جلدهایی که خودمان به‌صورت دستی تعیین می‌کنیم
+const authors = {
+    "اودیسه": "هومر",
+    "مرگ و دختر جوان": "آریل دورفمان",
+    "شاهنامه فردوسی": "ابوالقاسم فردوسی",
+    "جین ایر": "شارلوت برونته",
+    "طوبا و معنای شب": "شهرنوش پارسی‌پور",
+    "کنیزو": "منیرو روانی‌پور",
+    "چرا ادبیات": "ماریو بارگاس یوسا",
+    "تنهایی پر هیاهو": "بوهومیل هرابال",
+    "آخرین روز یک محکوم به اعدام": "ویکتور هوگو",
+    "کمونیسم رفت ما ماندیم و حتی خندیدیم": "اسلاونکا دراکولیچ",
+    "روان درمانی اگزیستانسیال": "اروین یالوم",
+    "هملت": "ویلیام شکسپیر",
+    "شیطان و خدا": "ژان پل سارتر",
+    "داستان دو شهر": "چارلز دیکنز",
+    "زن در ریگ روان": "کوبو آبه",
+    "دن کیشوت (چهار جلد)": "میگل د سروانتس",
+    "ابله": "فئودور داستایفسکی",
+    "مرگ یزد گرد": "بهرام بیضایی",
+    "نازنین": "فئودور داستایفسکی",
+    "تسخیر شدگان": "فئودور داستایفسکی",
+    "بازمانده روز": "کازوئو ایشی‌گورو",
+    "جنایت و مکافات": "فئودور داستایفسکی",
+    "دشمن مردم": "هنریک ایبسن",
+    "کالیگولا": "آلبر کامو",
+    "همسایه ها": "احمد محمود",
+    "مرگ ایوان ایلیچ": "لئو تولستوی",
+    "خانه ادریسی‌ها": "غزاله علیزاده",
+    "اتاقی از آن خود": "ویرجینیا وولف",
+    "سووشون": "سیمین دانشور",
+    "سمفونی مردگان": "عباس معروفی",
+    "انجمن شاعران مرده": "ان. اچ. کلاینباوم",
+    "سال بلوا": "عباس معروفی",
+    "عقاید یک دلقک": "هاینریش بل",
+    "شب‌های روشن": "فئودور داستایفسکی",
+    "کافکا در کرانه": "هاروکی موراکامی",
+    "صدسال تنهایی": "گابریل گارسیا مارکز",
+    "ریگ روان": "کوبو آبه",
+    "مسخ": "فرانتس کافکا",
+    "کشتن مرغ مینا": "هارپر لی",
+    "بابا لنگ دراز": "جین وبستر",
+    "آنشرلی در گرین گیبلز": "ال. ام. مونتگمری",
+    "بادبادک باز": "خالد حسینی",
+    "موش‌ها و آدم‌ها": "جان اشتاین‌بک",
+    "بیگانه": "آلبر کامو",
+    "قلعه حیوانات": "جورج اورول",
+    "بلندی های بادگیر": "امیلی برونته",
+    "۱۹۸۴": "جورج اورول"
+};
+
 const customCovers = {
     "من پناهنده نیستم": "man-panahande-nistam.jpg"
 };
@@ -481,7 +543,6 @@ function setRating(index, rating) {
     showBooks();
 }
 
-// ساخت جلد جایگزین برای کتاب‌هایی که تصویرشان پیدا نمی‌شود
 function makePlaceholder(book) {
     const placeholder = document.createElement("div");
     placeholder.className = "cover-placeholder";
@@ -502,34 +563,25 @@ function makePlaceholder(book) {
     return placeholder;
 }
 
-// پیدا کردن جلد از Google Books
 async function getGoogleBooksCover(book) {
     try {
-        const query = "intitle:" + book;
-
         const url =
             "https://www.googleapis.com/books/v1/volumes?q=" +
-            encodeURIComponent(query) +
+            encodeURIComponent("intitle:" + book) +
             "&maxResults=5&printType=books";
 
         const response = await fetch(url);
         if (!response.ok) return null;
 
         const data = await response.json();
-
         if (!data.items) return null;
 
         for (const item of data.items) {
             const images = item.volumeInfo?.imageLinks;
 
             if (images) {
-                const image =
-                    images.thumbnail ||
-                    images.smallThumbnail;
-
-                if (image) {
-                    return image.replace("http://", "https://");
-                }
+                const image = images.thumbnail || images.smallThumbnail;
+                if (image) return image.replace("http://", "https://");
             }
         }
     } catch (error) {
@@ -539,7 +591,6 @@ async function getGoogleBooksCover(book) {
     return null;
 }
 
-// جست‌وجوی جایگزین در Open Library
 async function getOpenLibraryCover(book) {
     try {
         const url =
@@ -551,7 +602,6 @@ async function getOpenLibraryCover(book) {
         if (!response.ok) return null;
 
         const data = await response.json();
-
         if (!data.docs) return null;
 
         for (const item of data.docs) {
@@ -567,13 +617,9 @@ async function getOpenLibraryCover(book) {
     return null;
 }
 
-// دریافت جلد هر کتاب
 async function loadCover(book, image, placeholder) {
 
-    // ابتدا جلد دستی را بررسی می‌کنیم
     if (customCovers[book]) {
-        image.src = customCovers[book];
-
         image.onload = function() {
             placeholder.remove();
             image.style.display = "block";
@@ -583,15 +629,13 @@ async function loadCover(book, image, placeholder) {
             image.remove();
         };
 
+        image.src = customCovers[book];
         return;
     }
 
-    // اگر قبلاً جلد پیدا شده باشد، از حافظه استفاده می‌کنیم
     const savedCover = localStorage.getItem("cover-" + book);
 
     if (savedCover) {
-        image.src = savedCover;
-
         image.onload = function() {
             placeholder.remove();
             image.style.display = "block";
@@ -602,6 +646,7 @@ async function loadCover(book, image, placeholder) {
             findCoverOnline(book, image, placeholder);
         };
 
+        image.src = savedCover;
         return;
     }
 
@@ -645,10 +690,12 @@ async function findCoverOnline(book, image, placeholder) {
 }
 
 function showBooks(list = books) {
+
     const grid = document.getElementById("bookGrid");
     grid.innerHTML = "";
 
     list.forEach(book => {
+
         const index = books.indexOf(book);
         const rating = getRating(index);
 
@@ -670,6 +717,10 @@ function showBooks(list = books) {
         const title = document.createElement("h3");
         title.textContent = book;
 
+        const author = document.createElement("p");
+        author.className = "book-author";
+        author.textContent = authors[book] || "نام نویسنده ثبت نشده";
+
         const stars = document.createElement("div");
         stars.className = "stars";
 
@@ -678,12 +729,11 @@ function showBooks(list = books) {
             star.type = "button";
             star.textContent = "★";
 
-            if (i <= rating) {
-                star.classList.add("active");
-            }
+            if (i <= rating) star.classList.add("active");
 
             star.title = i + " ستاره";
             star.onclick = () => setRating(index, i);
+
             stars.appendChild(star);
         }
 
@@ -693,6 +743,7 @@ function showBooks(list = books) {
         noteLink.textContent = "یادداشت من دربارهٔ این کتاب";
 
         card.appendChild(title);
+        card.appendChild(author);
         card.appendChild(stars);
         card.appendChild(noteLink);
 
@@ -705,19 +756,17 @@ function showBooks(list = books) {
 
 function searchBooks() {
     const query = document.getElementById("searchInput").value.trim();
-
-    const results = books.filter(book =>
-        book.includes(query)
-    );
-
+    const results = books.filter(book => book.includes(query));
     showBooks(results);
 }
 
 function showNotes() {
+
     const container = document.getElementById("notesContainer");
     container.innerHTML = "";
 
     books.forEach((book, index) => {
+
         const entry = document.createElement("div");
         entry.className = "note-entry";
         entry.id = makeId(index);
@@ -726,8 +775,7 @@ function showNotes() {
         title.textContent = book;
 
         const area = document.createElement("textarea");
-        area.placeholder =
-            "یادداشت‌ها و برداشت‌هایت دربارهٔ این کتاب را اینجا بنوی...";
+        area.placeholder = "یادداشت‌ها و برداشت‌هایت دربارهٔ این کتاب را اینجا بنوی...";
         area.value = localStorage.getItem("note-" + index) || "";
 
         const button = document.createElement("button");
