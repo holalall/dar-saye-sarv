@@ -468,9 +468,7 @@ function renderBooks(){
 
     coverWrap.appendChild(img);
 
-    const title=document.createElement("h3");
-    title.className="book-title";
-    title.textContent=book.title;
+    
 
     const author=document.createElement("p");
     author.className="book-author";
@@ -495,7 +493,7 @@ function renderBooks(){
     note.textContent="یادداشت من";
     note.addEventListener("click",()=>openNote(book.index));
 
-    card.append(coverWrap,title,author,rating,note);
+card.append(coverWrap,rating,note);
     grid.appendChild(card);
   });
 }
