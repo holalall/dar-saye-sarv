@@ -577,7 +577,7 @@ function setRating(index,value){
 
 function getCoverPath(filename){
   if(filename==="don-aramesh.png"){
-    return "covers/don-aramesh.png";
+    return "covers/dar-saye-sarv-gold-covers/don-aramesh.png.png";
   }
 
   return "covers/dar-saye-sarv-gold-covers/"+filename;
@@ -610,13 +610,13 @@ function renderBooks(){
     img.alt=book.title;
     img.loading="lazy";
 
-    const coverPaths = book.cover==="don-aramesh.png"
-      ? [
-          "covers/don-aramesh.png",
-          "covers/dar-saye-sarv-gold-covers/don-aramesh.png",
-          "don-aramesh.png"
-        ]
-      : [getCoverPath(book.cover)];
+   const coverPaths = book.cover==="don-aramesh.png"
+  ? [
+      "covers/dar-saye-sarv-gold-covers/don-aramesh.png.png",
+      "covers/dar-saye-sarv-gold-covers/don-aramesh.png",
+      "covers/don-aramesh.png.png"
+    ]
+  : [getCoverPath(book.cover)];
 
     let coverAttempt=0;
 
