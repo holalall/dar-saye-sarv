@@ -7,234 +7,207 @@
 <title>در سایهٔ سرو</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+:root{
+  --green:#34452f;
+  --green-hover:#202b1d;
+  --cream:#f5f1e8;
+  --card:#ebe6da;
+  --text:#292c25;
+  --muted:#77786d;
+  --gold:#b99b55;
 }
 
-:root {
-  --green: #34452f;
-  --green-hover: #202b1d;
-  --cream: #f5f1e8;
-  --card: #ebe6da;
-  --text: #292c25;
-  --muted: #77786d;
-  --gold: #b99b55;
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--text);
+  font-family:Tahoma,Arial,sans-serif;
+  line-height:1.9;
 }
 
-body {
-  margin: 0;
-  background: var(--cream);
-  color: var(--text);
-  font-family: Tahoma, Arial, sans-serif;
-  line-height: 1.9;
+header{
+  background:var(--green);
+  color:#fffdf5;
+  text-align:center;
+  padding:45px 20px;
 }
 
-header {
-  background: var(--green);
-  color: #fffdf5;
-  text-align: center;
-  padding: 45px 20px;
-  position: relative;
+.header-inner{
+  max-width:1000px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:30px;
 }
 
-.header-inner {
-  max-width: 1000px;
-  margin: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 30px;
+.cypress{
+  width:85px;
+  height:150px;
+  object-fit:contain;
 }
 
-.cypress {
-  width: 85px;
-  height: 150px;
-  object-fit: contain;
+header h1{
+  margin:0;
+  font-size:34px;
+  font-weight:normal;
 }
 
-header h1 {
-  margin: 0;
-  font-size: 34px;
-  font-weight: normal;
+header p{
+  margin:8px 0 0;
+  color:#e5e0d2;
+  font-size:14px;
 }
 
-header p {
-  margin: 8px 0 0;
-  color: #e5e0d2;
-  font-size: 14px;
+nav{
+  background:var(--green-hover);
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:12px;
+  position:sticky;
+  top:0;
+  z-index:10;
 }
 
-nav {
-  background: var(--green-hover);
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 12px;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-nav button {
-  background: transparent;
-  border: 0;
-  color: #fffdf5;
-  padding: 8px 17px;
-  font-family: inherit;
-  font-size: 14px;
-  cursor: pointer;
-  border-radius: 5px;
+nav button{
+  background:transparent;
+  border:0;
+  color:#fffdf5;
+  padding:8px 17px;
+  font-family:inherit;
+  font-size:14px;
+  cursor:pointer;
+  border-radius:5px;
 }
 
 nav button:hover,
-nav button.active {
-  background: var(--green);
+nav button.active{
+  background:var(--green);
 }
 
-main {
-  max-width: 1150px;
-  margin: 35px auto;
-  padding: 0 20px;
+main{
+  max-width:1150px;
+  margin:35px auto;
+  padding:0 20px;
 }
 
-.section {
-  display: none;
+.section{display:none}
+.section.active{display:block}
+
+h2{
+  color:var(--green);
+  font-weight:normal;
+  font-size:25px;
+  margin-bottom:22px;
 }
 
-.section.active {
-  display: block;
+.intro{
+  background:var(--card);
+  padding:25px;
+  border-radius:8px;
+  margin-bottom:30px;
 }
 
-h2 {
-  color: var(--green);
-  font-weight: normal;
-  font-size: 25px;
-  margin-bottom: 22px;
+.search-box{
+  width:100%;
+  padding:13px 15px;
+  border:1px solid #d4cebf;
+  border-radius:6px;
+  background:#fffdf8;
+  font-family:inherit;
+  font-size:15px;
+  margin-bottom:25px;
+  outline-color:var(--green);
 }
 
-.intro {
-  background: var(--card);
-  padding: 25px;
-  border-radius: 8px;
-  margin-bottom: 30px;
+.book-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(165px,1fr));
+  gap:22px;
 }
 
-.search-box {
-  width: 100%;
-  padding: 13px 15px;
-  border: 1px solid #d4cebf;
-  border-radius: 6px;
-  background: #fffdf8;
-  font-family: inherit;
-  font-size: 15px;
-  margin-bottom: 25px;
-  outline-color: var(--green);
+.book-card{
+  background:var(--card);
+  border-radius:7px;
+  padding:12px;
+  text-align:center;
+  overflow:hidden;
 }
 
-.book-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
-  gap: 22px;
+.cover-wrap{
+  width:100%;
+  aspect-ratio:2/3;
+  background:var(--green);
+  border-radius:4px;
+  overflow:hidden;
 }
 
-.book-card {
-  background: var(--card);
-  border-radius: 7px;
-  padding: 12px;
-  text-align: center;
-  overflow: hidden;
+.cover-wrap img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
 }
 
-.cover-wrap {
-  width: 100%;
-  aspect-ratio: 2 / 3;
-  background: var(--green);
-  border-radius: 4px;
-  overflow: hidden;
+.rating{
+  direction:ltr;
+  display:flex;
+  justify-content:center;
+  gap:3px;
+  margin-top:10px;
 }
 
-.cover-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+.star{
+  color:#aaa28e;
+  font-size:21px;
+  cursor:pointer;
+  background:none;
+  border:none;
+  padding:0;
 }
 
-.rating {
-  direction: ltr;
-  display: flex;
-  justify-content: center;
-  gap: 3px;
-  margin-top: 10px;
+.star.selected{color:var(--gold)}
+
+.note-button{
+  border:1px solid var(--green);
+  color:var(--green);
+  background:transparent;
+  padding:5px 12px;
+  border-radius:4px;
+  font-family:inherit;
+  cursor:pointer;
+  margin-top:8px;
+  font-size:12px;
 }
 
-.star {
-  color: #aaa28e;
-  font-size: 21px;
-  cursor: pointer;
-  background: none;
-  border: none;
-  padding: 0;
+.note-button:hover{
+  background:var(--green);
+  color:white;
 }
 
-.star.selected {
-  color: var(--gold);
+.note-card{
+  background:var(--card);
+  padding:18px;
+  border-radius:7px;
+  margin-bottom:15px;
 }
 
-.note-button {
-  border: 1px solid var(--green);
-  color: var(--green);
-  background: transparent;
-  padding: 5px 12px;
-  border-radius: 4px;
-  font-family: inherit;
-  cursor: pointer;
-  margin-top: 8px;
-  font-size: 12px;
+.note-card h3{
+  color:var(--green);
+  font-size:17px;
+  font-weight:normal;
+  margin-top:0;
 }
 
-.note-button:hover {
-  background: var(--green);
-  color: white;
-}
-
-.note-card {
-  background: var(--card);
-  padding: 18px;
-  border-radius: 7px;
-  margin-bottom: 15px;
-}
-
-.note-card h3 {
-  color: var(--green);
-  font-size: 17px;
-  font-weight: normal;
-  margin-top: 0;
-}
-
-.note-card textarea {
-  width: 100%;
-  min-height: 110px;
-  resize: vertical;
-  border: 1px solid #d4cebf;
-  border-radius: 5px;
-  padding: 12px;
-  background: #fffdf8;
-  font-family: inherit;
-  font-size: 14px;
-  line-height: 1.9;
-}
-
-.save-button {
-  background: var(--green);
-  color: white;
-  border: 0;
-  padding: 8px 18px;
-  border-radius: 5px;
-  font-family: inherit;
-  cursor: pointer;
-  margin-top: 8px;
-}
-
-.save-button
+.note-card textarea{
+  width:100%;
+  min-height:110px;
+  resize:vertical;
+  border:1px solid #d4cebf;
+  border-radius:5px;
+  padding:12px;
+  background:#fffdf
