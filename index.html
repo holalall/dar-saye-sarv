@@ -754,12 +754,14 @@ function renderNotes(){
 }
 
 /* منوی اصلی */
-document.querySelectorAll("nav button[data-section]").forEach(button=>{
-  button.addEventListener("click",()=>{
-    showSection(button.dataset.section);
-  });
-});
+document.querySelector("nav").addEventListener("click",function(event){
+  const button=event.target.closest("button[data-section]");
 
+  if(!button) return;
+
+  const sectionId=button.getAttribute("data-section");
+  showSection(sectionId);
+});
 /* دکمه‌های صفحهٔ اصلی */
 document.getElementById("homeLibraryButton").addEventListener("click",()=>{
   showSection("library");
