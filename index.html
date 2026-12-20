@@ -612,7 +612,9 @@ function renderBooks(){
     img.loading="lazy";
 
     /* هر کتاب دقیقاً از مسیر ثبت‌شده در آرایه خوانده می‌شود */
-    img.src=getCoverPath(book.cover);
+  img.src = book.title === "دن آرام"
+  ? "https://raw.githubusercontent.com/holalall/dar-saye-sarv/main/covers/dar-saye-sarv-gold-covers/don-aramesh.png"
+  : getCoverPath(book.cover);
 
     img.onerror=function(){
       console.error("جلد پیدا نشد:",book.title,"مسیر:",this.src);
