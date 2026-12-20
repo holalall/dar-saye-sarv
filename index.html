@@ -275,10 +275,10 @@ footer{
 </header>
 
 <nav>
-  <button class="active" onclick="showSection('home',this)">خانه</button>
-  <button onclick="showSection('library',this)">کتابخانهٔ من</button>
-  <button onclick="showSection('notes',this)">یادداشت‌ها</button>
-  <button onclick="showSection('about',this)">دربارهٔ من</button>
+  <button class="active" data-section="home">خانه</button>
+  <button data-section="library">کتابخانهٔ من</button>
+  <button data-section="notes">یادداشت‌ها</button>
+  <button data-section="about">دربارهٔ من</button>
 </nav>
 
 <main>
@@ -295,8 +295,7 @@ footer{
   <h2>کتابخانهٔ من</h2>
   <p>مجموعه‌ای از کتاب‌هایی که دوستشان دارم و بخشی از جهان فکری من شده‌اند.</p>
 
-  <button class="save-button"
-    onclick="showSection('library',document.querySelectorAll('nav button')[1])">
+  <button class="save-button" id="homeLibraryButton">
     دیدن کتابخانه
   </button>
 </section>
@@ -309,7 +308,6 @@ footer{
     id="searchInput"
     type="search"
     placeholder="جست‌وجوی نام کتاب یا نویسنده..."
-    oninput="renderBooks()"
   >
 
   <div class="book-grid" id="bookGrid"></div>
@@ -343,6 +341,7 @@ footer{
 </footer>
 
 <script>
+"use strict";
 
 const books = [
   {title:"من پناهنده نیستم",author:"رضوی عاشور",cover:"book-01.png"},
@@ -360,7 +359,7 @@ const books = [
   {title:"کمونیسم رفت، ما ماندیم و حتی خندیدیم",author:"اسلاونکا دراکولیچ",cover:"book-13.png"},
   {title:"روان‌درمانی اگزیستانسیال",author:"اروین د. یالوم",cover:"book-14.png"},
   {title:"هملت",author:"ویلیام شکسپیر",cover:"book-15.png"},
-{title:"سرگذشت فلسفه",author:"ویل دورانت",cover:"book-16.png"},
+  {title:"سرگذشت فلسفه",author:"ویل دورانت",cover:"book-16.png"},
   {title:"شیطان و خدا",author:"ژان پل سارتر",cover:"book-17.png"},
   {title:"مالوا",author:"ماکسیم گورکی",cover:"book-18.png"},
   {title:"داستان دو شهر",author:"چارلز دیکنز",cover:"book-19.png"},
@@ -400,18 +399,19 @@ const books = [
   {title:"دن آرام",author:"میخائیل شولوخف",cover:"don-aramesh.png"}
 ];
 
-function showSection(id,button){
+function showSection(id){
   document.querySelectorAll(".section").forEach(section=>{
     section.classList.remove("active");
   });
 
-  document.getElementById(id).classList.add("active");
+  const target=document.getElementById(id);
+  if(!target) return;
 
-  document.querySelectorAll("nav button").forEach(btn=>{
-    btn.classList.remove("active");
+  target.classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(button=>{
+    button.classList.toggle("active",button.dataset.section===id);
   });
-
-  if(button) button.classList.add("active");
 
   if(id==="notes") renderNotes();
 }
@@ -421,7 +421,7 @@ function getRating(index){
 }
 
 function setRating(index,value){
-  localStorage.setItem("rating-"+index,value);
+  localStorage.setItem("rating-"+index,String(value));
   renderBooks();
 }
 
@@ -457,9 +457,7 @@ function renderBooks(){
     coverWrap.className="cover-wrap";
 
     const img=document.createElement("img");
-
-    const imagePath=getCoverPath(book.cover);
-    img.src=imagePath+"?v=6";
+    img.src=getCoverPath(book.cover)+"?v=7";
     img.alt=book.title;
     img.loading="lazy";
 
@@ -485,15 +483,17 @@ function renderBooks(){
       const star=document.createElement("button");
       star.className="star"+(i<=getRating(book.index)?" selected":"");
       star.textContent="★";
+      star.type="button";
       star.setAttribute("aria-label","امتیاز "+i);
-      star.onclick=()=>setRating(book.index,i);
+      star.addEventListener("click",()=>setRating(book.index,i));
       rating.appendChild(star);
     }
 
     const note=document.createElement("button");
     note.className="note-button";
+    note.type="button";
     note.textContent="یادداشت من";
-    note.onclick=()=>openNote(book.index);
+    note.addEventListener("click",()=>openNote(book.index));
 
     card.append(coverWrap,title,author,rating,note);
     grid.appendChild(card);
@@ -537,11 +537,12 @@ function renderNotes(){
 
       const edit=document.createElement("button");
       edit.className="note-button";
+      edit.type="button";
       edit.textContent="ویرایش یادداشت";
-      edit.onclick=()=>{
+      edit.addEventListener("click",()=>{
         openNote(index);
         renderNotes();
-      };
+      });
 
       card.append(heading,content,edit);
       container.appendChild(card);
@@ -554,6 +555,22 @@ function renderNotes(){
   }
 }
 
+/* راه‌اندازی دکمه‌های منو */
+document.querySelectorAll("nav button[data-section]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    showSection(button.dataset.section);
+  });
+});
+
+/* دکمهٔ دیدن کتابخانه در صفحهٔ اصلی */
+document.getElementById("homeLibraryButton").addEventListener("click",()=>{
+  showSection("library");
+});
+
+/* جست‌وجوی کتاب‌ها */
+document.getElementById("searchInput").addEventListener("input",renderBooks);
+
+/* نمایش اولیهٔ کتاب‌ها */
 renderBooks();
 
 </script>
