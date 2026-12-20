@@ -51,7 +51,30 @@ footer{text-align:center;background:var(--green);color:#e5e0d2;padding:20px;marg
 <button class="active" data-section="home">خانه</button><button data-section="library">کتابخانهٔ من</button><button data-section="notes">یادداشت‌ها</button><button data-section="essays">جستارهای من</button><button data-section="letters">نامه‌ها</button><button data-section="about">دربارهٔ من</button>
 </nav>
 <main>
-<section id="home" class="section active"><div class="intro"><h2>«در سایهٔ سرو»</h2><p>اینجا گوشه‌ای برای کتاب‌ها، اندیشه‌ها و کلمه‌هاست؛ جایی برای ثبت آنچه خوانده‌ام و آنچه در ذهنم باقی مانده است.</p></div><h2>کتابخانهٔ من</h2><p>مجموعه‌ای از کتاب‌هایی که دوستشان دارم و بخشی از جهان فکری من شده‌اند.</p><button class="save-button" id="homeLibraryButton">دیدن کتابخانه</button><button class="save-button" id="homeEssaysButton">خواندن جستارها</button><button class="save-button" id="homeNotesButton">خواندن یادداشت‌ها</button></section>
+
+<section id="home" class="section active">
+  <div class="intro">
+    <h2>در سایهٔ سرو</h2>
+
+    <p>
+      «در سایهٔ سرو» گوشه‌ای از جهان شخصی من است؛
+      جایی برای ثبت آنچه می‌خوانم، آنچه می‌اندیشم و آنچه می‌نویسم.
+    </p>
+
+    <p>
+      این سایت را ساخته‌ام تا کتاب‌هایی را که می‌خوانم،
+      اندیشه‌هایی را که در ذهنم شکل می‌گیرند و نوشته‌هایی را
+      که بخشی از تجربه و نگاه من به جهان‌اند، در یک جا گرد هم بیاورم.
+    </p>
+
+    <p>
+      اینجا قرار است ردّی از مواجههٔ من با ادبیات، هنر،
+      زندگی و جهان اطرافم باقی بماند؛ مجموعه‌ای از کلمه‌ها
+      و اندیشه‌ها که شاید در گذر زمان، تصویری از من و
+      جهان ذهنی‌ام بسازند.
+    </p>
+  </div>
+</section>
 <section id="library" class="section"><h2>کتابخانهٔ من</h2><input class="search-box" id="searchInput" type="search" placeholder="جست‌وجوی نام کتاب یا نویسنده..."><div class="book-grid" id="bookGrid"></div></section>
 <section id="notes" class="section"><h2>یادداشت‌های من</h2><div id="notesContainer"></div></section>
 <section id="essays" class="section"><h2>جستارهای من</h2><div id="essaysContainer"></div></section>
@@ -261,7 +284,7 @@ function renderLetters(){
 }
 
 document.querySelector("nav").addEventListener("click",function(event){const button=event.target.closest("button[data-section]");if(!button)return;showSection(button.getAttribute("data-section"))});
-document.getElementById("homeLibraryButton").addEventListener("click",()=>showSection("library"));document.getElementById("homeEssaysButton").addEventListener("click",()=>showSection("essays"));document.getElementById("homeNotesButton").addEventListener("click",()=>showSection("notes"));document.getElementById("searchInput").addEventListener("input",renderBooks);renderBooks();
+document.getElementById("searchInput").addEventListener("input",renderBooks);renderBooks();
 </script>
 </body>
 </html>
