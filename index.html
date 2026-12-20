@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -31,7 +30,7 @@ header{
   background:var(--green);
   color:#fffdf5;
   text-align:center;
-  padding:45px 20px;
+  padding:35px 20px;
 }
 
 .header-inner{
@@ -45,7 +44,7 @@ header{
 
 .cypress{
   width:85px;
-  height:150px;
+  height:140px;
   object-fit:contain;
 }
 
@@ -153,6 +152,18 @@ h2{
   display:block;
 }
 
+.book-title{
+  font-size:15px;
+  color:var(--green);
+  margin:12px 0 2px;
+}
+
+.book-author{
+  color:var(--muted);
+  font-size:12px;
+  margin:0;
+}
+
 .rating{
   direction:ltr;
   display:flex;
@@ -210,4 +221,329 @@ h2{
   border:1px solid #d4cebf;
   border-radius:5px;
   padding:12px;
-  background:#fffdf
+  background:#fffdf8;
+  font-family:inherit;
+  font-size:14px;
+}
+
+.save-button{
+  background:var(--green);
+  color:white;
+  border:0;
+  padding:8px 18px;
+  border-radius:5px;
+  font-family:inherit;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+.empty-message{
+  color:var(--muted);
+  text-align:center;
+  padding:25px;
+}
+
+.about-box{
+  background:var(--card);
+  padding:30px;
+  border-radius:8px;
+  max-width:750px;
+}
+
+footer{
+  text-align:center;
+  background:var(--green);
+  color:#e5e0d2;
+  padding:20px;
+  margin-top:55px;
+  font-size:13px;
+}
+
+@media(max-width:600px){
+  .header-inner{gap:10px}
+  .cypress{width:55px;height:105px}
+  header h1{font-size:25px}
+  .book-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+  main{padding:0 12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <img class="cypress" src="cypress-illustrated.png" alt="سرو">
+    <div>
+      <h1>در سایهٔ سرو</h1>
+      <p>آنچه می‌خوانم، آنچه می‌اندیشم و آنچه از من می‌ماند.</p>
+    </div>
+    <img class="cypress" src="cypress-illustrated.png" alt="سرو">
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="showSection('home',this)">خانه</button>
+  <button onclick="showSection('library',this)">کتابخانهٔ من</button>
+  <button onclick="showSection('notes',this)">یادداشت‌ها</button>
+  <button onclick="showSection('about',this)">دربارهٔ من</button>
+</nav>
+
+<main>
+
+<section id="home" class="section active">
+  <div class="intro">
+    <h2>به در سایهٔ سرو خوش آمدید</h2>
+    <p>
+      اینجا گوشه‌ای برای کتاب‌ها، اندیشه‌ها و کلمه‌هاست؛
+      جایی برای ثبت آنچه خوانده‌ام و آنچه در ذهنم باقی مانده است.
+    </p>
+  </div>
+
+  <h2>کتابخانهٔ من</h2>
+  <p>مجموعه‌ای از کتاب‌هایی که دوستشان دارم و بخشی از جهان فکری من شده‌اند.</p>
+  <button class="save-button" onclick="showSection('library',document.querySelectorAll('nav button')[1])">
+    دیدن کتابخانه
+  </button>
+</section>
+
+<section id="library" class="section">
+  <h2>کتابخانهٔ من</h2>
+  <input
+    class="search-box"
+    id="searchInput"
+    type="search"
+    placeholder="جست‌وجوی نام کتاب یا نویسنده..."
+    oninput="renderBooks()"
+  >
+  <div class="book-grid" id="bookGrid"></div>
+</section>
+
+<section id="notes" class="section">
+  <h2>یادداشت‌های من</h2>
+  <div id="notesContainer"></div>
+</section>
+
+<section id="about" class="section">
+  <h2>دربارهٔ من</h2>
+  <div class="about-box">
+    <h3>مه‌زاد پارسی</h3>
+    <p>
+      در سایهٔ سرو فضایی ادبی و شخصی برای کتاب‌ها، اندیشه‌ها
+      و جهان‌هایی است که از میان کلمه‌ها کشف می‌شوند.
+    </p>
+    <p>
+      اینجا تلاشی است برای نگه‌داشتن رد کتاب‌هایی که خوانده‌ام،
+      فکرهایی که داشته‌ام و چیزهایی که نمی‌خواهم فراموش کنم.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  در سایهٔ سرو | کتاب‌ها، اندیشه‌ها و جهان‌های ناتمام
+</footer>
+
+<script>
+const books = [
+  {title:"من پناهنده نیستم",author:"رضوی عاشور",cover:"book-01.png"},
+  {title:"اودیسه",author:"هومر",cover:"book-02.png"},
+  {title:"مرگ و دوشیزه",author:"آریل دورفمان",cover:"book-03.png"},
+  {title:"شاهنامه فردوسی",author:"ابوالقاسم فردوسی",cover:"book-04.png"},
+  {title:"زندگی واسیلی",author:"لئونید آندریف",cover:"book-05.png"},
+  {title:"جین ایر",author:"شارلوت برونته",cover:"book-06.png"},
+  {title:"طوبا و معنای شب",author:"شهرنوش پارسی‌پور",cover:"book-07.png"},
+  {title:"کنیزو",author:"منیرو روانی‌پور",cover:"book-08.png"},
+  {title:"کورسرخی؛ روایت‌هایی از جان و جنگ",author:"عالیه عطایی",cover:"book-09.png"},
+  {title:"چرا ادبیات؟",author:"ماریو بارگاس یوسا",cover:"book-10.png"},
+  {title:"تنهایی پرهیاهو",author:"بوهومیل هرابال",cover:"book-11.png"},
+  {title:"آخرین روز یک محکوم به اعدام",author:"ویکتور هوگو",cover:"book-12.png"},
+  {title:"کمونیسم رفت، ما ماندیم و حتی خندیدیم",author:"اسلاونکا دراکولیچ",cover:"book-13.png"},
+  {title:"روان‌درمانی اگزیستانسیال",author:"اروین د. یالوم",cover:"book-14.png"},
+  {title:"هملت",author:"ویلیام شکسپیر",cover:"book-15.png"},
+  {title:"سرگذشت فلسفه",author:"ویل دورانت",cover:"book-16.png"},
+  {title:"شیطان و خدا",author:"ژان پل سارتر",cover:"book-17.png"},
+  {title:"مالوا",author:"ماکسیم گورکی",cover:"book-18.png"},
+  {title:"داستان دو شهر",author:"چارلز دیکنز",cover:"book-19.png"},
+  {title:"زن در ریگ روان",author:"کوبو آبه",cover:"book-20.png"},
+  {title:"ابله",author:"فئودور داستایفسکی",cover:"book-21.png"},
+  {title:"مرگ یزدگرد",author:"بهرام بیضایی",cover:"book-22.png"},
+  {title:"نازنین",author:"فئودور داستایفسکی",cover:"book-23.png"},
+  {title:"بازماندهٔ روز",author:"کازوئو ایشی‌گورو",cover:"book-24.png"},
+  {title:"یک مرگ بسیار آرام",author:"سیمون دوبووار",cover:"book-25.png"},
+  {title:"جنایت و مکافات",author:"فئودور داستایفسکی",cover:"book-26.png"},
+  {title:"دشمن مردم",author:"هنریک ایبسن",cover:"book-27.png"},
+  {title:"کالیگولا",author:"آلبر کامو",cover:"book-28.png"},
+  {title:"همسایه‌ها",author:"احمد محمود",cover:"book-29.png"},
+  {title:"مرگ ایوان ایلیچ",author:"لئو تولستوی",cover:"book-30.png"},
+  {title:"خانهٔ ادریسی‌ها",author:"غزاله علیزاده",cover:"book-31.png"},
+  {title:"اتاقی از آن خود",author:"ویرجینیا وولف",cover:"book-32.png"},
+  {title:"سووشون",author:"سیمین دانشور",cover:"book-33.png"},
+  {title:"سمفونی مردگان",author:"عباس معروفی",cover:"book-34.png"},
+  {title:"انجمن شاعران مرده",author:"ان. اچ. کلاین‌بام",cover:"book-35.png"},
+  {title:"سال بلوا",author:"عباس معروفی",cover:"book-36.png"},
+  {title:"عقاید یک دلقک",author:"هاینریش بل",cover:"book-37.png"},
+  {title:"آدم‌خواران",author:"ژان توله",cover:"book-38.png"},
+  {title:"شب‌های روشن",author:"فئودور داستایفسکی",cover:"book-39.png"},
+  {title:"کافکا در کرانه",author:"هاروکی موراکامی",cover:"book-40.png"},
+  {title:"صد سال تنهایی",author:"گابریل گارسیا مارکز",cover:"book-41.png"},
+  {title:"ریگ روان",author:"استیو تولتز",cover:"book-42.png"},
+  {title:"مسخ",author:"فرانتس کافکا",cover:"book-43.png"},
+  {title:"کشتن مرغ مقلد",author:"هارپر لی",cover:"book-44.png"},
+  {title:"بابا لنگ‌دراز",author:"جین وبستر",cover:"book-45.png"},
+  {title:"آنه در گرین گیبلز",author:"لوسی ماد مونتگمری",cover:"book-46.png"},
+  {title:"بادبادک‌باز",author:"خالد حسینی",cover:"book-47.png"},
+  {title:"موش‌ها و آدم‌ها",author:"جان اشتاین‌بک",cover:"book-48.png"},
+  {title:"بیگانه",author:"آلبر کامو",cover:"book-49.png"},
+  {title:"مزرعهٔ حیوانات",author:"جورج اورول",cover:"book-50.png"},
+  {title:"بلندی‌های بادگیر",author:"امیلی برونته",cover:"book-51.png"},
+  {title:"۱۹۸۴",author:"جورج اورول",cover:"book-52.png"},
+  {title:"دن آرام",author:"میخائیل شولوخف",cover:"don-aramesh.png"}
+];
+
+function showSection(id,button){
+  document.querySelectorAll(".section").forEach(section=>{
+    section.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(btn=>{
+    btn.classList.remove("active");
+  });
+
+  if(button) button.classList.add("active");
+
+  if(id==="notes") renderNotes();
+}
+
+function getRating(index){
+  return Number(localStorage.getItem("rating-"+index)||0);
+}
+
+function setRating(index,value){
+  localStorage.setItem("rating-"+index,value);
+  renderBooks();
+}
+
+function renderBooks(){
+  const grid=document.getElementById("bookGrid");
+  const search=document.getElementById("searchInput").value.trim().toLowerCase();
+
+  const filtered=books.map((book,index)=>({...book,index})).filter(book=>
+    book.title.toLowerCase().includes(search) ||
+    book.author.toLowerCase().includes(search)
+  );
+
+  grid.innerHTML="";
+
+  if(filtered.length===0){
+    grid.innerHTML='<p class="empty-message">کتابی پیدا نشد.</p>';
+    return;
+  }
+
+  filtered.forEach(book=>{
+    const card=document.createElement("article");
+    card.className="book-card";
+
+    const coverWrap=document.createElement("div");
+    coverWrap.className="cover-wrap";
+
+    const img=document.createElement("img");
+    img.src="covers/"+book.cover+"?v=4";
+    img.alt=book.title;
+    img.loading="lazy";
+
+    img.onerror=function(){
+      this.style.display="none";
+    };
+
+    coverWrap.appendChild(img);
+
+    const title=document.createElement("h3");
+    title.className="book-title";
+    title.textContent=book.title;
+
+    const author=document.createElement("p");
+    author.className="book-author";
+    author.textContent=book.author;
+
+    const rating=document.createElement("div");
+    rating.className="rating";
+
+    for(let i=1;i<=5;i++){
+      const star=document.createElement("button");
+      star.className="star"+(i<=getRating(book.index)?" selected":"");
+      star.textContent="★";
+      star.setAttribute("aria-label","امتیاز "+i);
+      star.onclick=()=>setRating(book.index,i);
+      rating.appendChild(star);
+    }
+
+    const note=document.createElement("button");
+    note.className="note-button";
+    note.textContent="یادداشت من";
+    note.onclick=()=>openNote(book.index);
+
+    card.append(coverWrap,title,author,rating,note);
+    grid.appendChild(card);
+  });
+}
+
+function openNote(index){
+  const book=books[index];
+  const current=localStorage.getItem("note-"+index)||"";
+
+  const noteText=prompt("یادداشت خود دربارهٔ «"+book.title+"» را بنویس:",current);
+
+  if(noteText!==null){
+    localStorage.setItem("note-"+index,noteText);
+  }
+}
+
+function renderNotes(){
+  const container=document.getElementById("notesContainer");
+  container.innerHTML="";
+
+  let found=false;
+
+  books.forEach((book,index)=>{
+    const note=localStorage.getItem("note-"+index);
+
+    if(note && note.trim()){
+      found=true;
+
+      const card=document.createElement("div");
+      card.className="note-card";
+
+      const heading=document.createElement("h3");
+      heading.textContent=book.title+" — "+book.author;
+
+      const content=document.createElement("p");
+      content.textContent=note;
+
+      const edit=document.createElement("button");
+      edit.className="note-button";
+      edit.textContent="ویرایش یادداشت";
+      edit.onclick=()=>openNote(index);
+
+      card.append(heading,content,edit);
+      container.appendChild(card);
+    }
+  });
+
+  if(!found){
+    container.innerHTML='<p class="empty-message">هنوز یادداشتی ثبت نکرده‌ای.</p>';
+  }
+}
+
+renderBooks();
+</script>
+
+</body>
+</html>
+```
